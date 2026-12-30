@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-58C7ZRN7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkForge Privacy Policy &middot; ConForge AI</title>
+<meta name="description" content="How the WorkForge apps and service collect, use, share, retain and protect personal information.">
+<link rel="icon" href="../assets/logo/icon-primary.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied verbatim from index.html so the two pages cannot drift. */
+:root{
+  --primary:#6A3AE8;
+  --p300:#AC94EA; --p400:#8A63F0; --p600:#B9A3F2; --p700:#CDBFF3;
+  --canvas:#090A0C;
+  --ink:#EDEFF5;
+  --n200:#1E1F2C; --n300:#2C2D3E; --n400:#7E829A; --n500:#A6ABC0; --n600:#C9CDDC;
+  --panel:#0C0B12;
+  --scrim:rgba(9,10,12,.96);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --gut:clamp(22px,5vw,64px);
+  --maxw:1180px;
+  /* same two families as index.html: Roboto announces, Nunito is read. */
+  --display:Roboto,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:clamp(96px,13vh,124px)}
+body{
+  margin:0; background:var(--canvas); color:var(--ink);
+  font-family:Nunito,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:400; font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gut)}
+h1,h2,h3{margin:0; font-weight:800; letter-spacing:-.025em; line-height:1.08}
+p{margin:0}
+a{color:inherit}
+:where(a,button,input,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--p400); outline-offset:3px; border-radius:4px;
+}
+/* static grain, same as the home page — texture only, nothing animates */
+#grain{position:fixed; inset:0; z-index:58; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat; background-size:256px 256px}
+
+/* ---------- header (identical to index.html) ---------- */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  padding:24px 0; pointer-events:none;
+  background:linear-gradient(180deg,#FFFFFF,#F1F0F6);
+  border-bottom:1px solid rgba(12,11,18,.10);
+  box-shadow:0 14px 38px -22px rgba(0,0,0,.85);
+}
+.site-header::after{content:none}
+.site-header .wrap{max-width:1560px; display:flex; align-items:center; justify-content:space-between; gap:20px}
+.brand{display:flex; align-items:center; gap:12px; pointer-events:auto; padding:12px; margin:-12px}
+.brand img{display:block; height:26px; width:auto}
+.header-cta{
+  pointer-events:auto; font-size:13px; font-weight:800; letter-spacing:.12em;
+  text-transform:uppercase; text-decoration:none; color:#0C0B12;
+  padding:11px 20px; border:1.5px solid var(--primary); border-radius:999px;
+  transition:border-color .2s var(--ease), color .2s var(--ease),
+    background .2s var(--ease), transform .16s var(--ease);
+}
+@media(hover:hover) and (pointer:fine){
+  .header-cta:hover{color:#fff; background:var(--primary); border-color:var(--primary)}
+}
+/* the 26px mark squeezes the CTA on phones — scale both down (same rule as index.html) */
+@media(max-width:640px){
+  .site-header{padding:14px 0}
+  .brand img{height:17px}
+  .header-cta{font-size:11px; letter-spacing:.08em; padding:8px 13px}
+}
+.header-cta:active{transform:scale(.97)}
+
+/* ---------- the document ---------- */
+.doc{
+  padding:calc(100px + clamp(40px,8vh,96px)) 0 clamp(72px,10vh,120px);
+  position:relative; z-index:1;
+}
+.doc__back{
+  display:inline-flex; align-items:center; gap:9px;
+  font-size:.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--n400); text-decoration:none; margin-bottom:clamp(26px,4vh,40px);
+  transition:color .2s var(--ease);
+}
+.doc__back:hover{color:var(--ink)}
+/* H1 is the one Roboto element; every h2/h3 below stays Nunito. */
+.doc h1{
+  font-family:var(--display);
+  font-size:clamp(34px,4.6vw,54px); letter-spacing:-.024em; line-height:1.04;
+  text-wrap:balance;
+}
+.doc__meta{
+  margin-top:18px; padding-bottom:clamp(28px,4vh,44px);
+  border-bottom:1px solid var(--n200);
+  font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--n400);
+}
+.doc__meta span{display:block}
+.doc__body{max-width:70ch}
+.doc__body h2{
+  font-size:clamp(21px,2.3vw,28px); letter-spacing:-.022em; line-height:1.16;
+  margin:clamp(46px,6.5vh,68px) 0 0; color:var(--ink); text-wrap:balance;
+}
+.doc__body h3{
+  font-size:17.5px; letter-spacing:-.012em; line-height:1.3;
+  margin:34px 0 0; color:var(--ink);
+}
+.doc__body h2 + p, .doc__body h3 + p, .doc__body h2 + ul, .doc__body h3 + ul{margin-top:14px}
+.doc__body p{margin-top:15px; font-size:16.5px; line-height:1.75; color:var(--n500); text-wrap:pretty}
+.doc__body ul{margin:15px 0 0; padding:0; list-style:none}
+.doc__body li{
+  position:relative; padding-left:22px; margin-top:9px;
+  font-size:16.5px; line-height:1.7; color:var(--n500);
+}
+.doc__body li::before{
+  content:""; position:absolute; left:2px; top:.68em;
+  width:5px; height:5px; border-radius:50%; background:var(--p400); opacity:.85;
+}
+.doc__body strong{color:var(--ink); font-weight:700}
+.doc__body a{color:var(--p600); text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:rgba(185,163,242,.45); transition:color .2s var(--ease)}
+.doc__body a:hover{color:var(--ink)}
+
+/* ---------- footer (identical to index.html) ---------- */
+footer{color:#8E93A6}
+footer.close{
+  position:relative; padding:clamp(84px,12vh,132px) 0 clamp(34px,5vh,54px);
+  background:radial-gradient(1000px 480px at 50% 50%, rgba(123,75,232,.16), transparent 72%),
+             linear-gradient(#13111F, #0C0B12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+footer.close::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(172,148,234,.20), transparent);
+}
+footer.close::after{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 82% 30%, rgba(123,75,232,.16), transparent 70%),
+    radial-gradient(560px 340px at 12% 78%, rgba(47,184,148,.07), transparent 72%);
+}
+footer.close .wrap{position:relative; z-index:1}
+.foot__logo img{height:20px; width:auto; display:block; margin-bottom:14px}
+.foot__blurb{font-size:16px; max-width:32ch; line-height:1.5}
+.foot__grid{display:flex; flex-wrap:wrap; gap:26px 60px; justify-content:space-between; align-items:flex-start}
+.foot__right{text-align:right; font-size:15px; line-height:1.7; color:#8E93A6}
+.foot__addr{margin:0}
+.foot__contact a{color:#B9A3F2; text-decoration:none}
+.foot__contact a:hover{color:#EDEFF5}
+/* owner-added: company LinkedIn under the address block */
+.foot__social a{display:inline-flex; align-items:center; gap:6px; color:#B9A3F2; text-decoration:none; transition:color .2s ease}
+.foot__social a:hover{color:#EDEFF5}
+.foot__social a svg{width:14px; height:14px; fill:currentColor; flex-shrink:0; vertical-align:middle; transition:transform .2s ease}
+.foot__social a:hover svg{transform:scale(1.1)}
+.foot__social .foot__arrow{font-size:12px; line-height:1; transition:transform .2s ease; opacity:.85}
+.foot__social a:hover .foot__arrow{transform:translate(1px, -1px); opacity:1}
+.foot__bar{
+  margin-top:40px; padding-top:20px; border-top:1px solid transparent;
+  border-image:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent) 1;
+  display:flex; flex-wrap:wrap; gap:12px 26px; align-items:center; justify-content:space-between;
+}
+.foot__c{font-size:.6875rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#6B7186}
+.foot__legal{display:flex; gap:10px; align-items:center;
+  font-size:.6875rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase}
+.foot__legal a{color:#8E93A6; text-decoration:none}
+.foot__legal a:hover{color:#EDEFF5}
+.foot__legal a[aria-current="page"]{color:#EDEFF5}
+.foot__legal span{color:#3A3F52}
+@media(max-width:700px){
+  .foot__right{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div id="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="ConForge AI">
+      <img src="../assets/logo/wordmark-primary.png" alt="ConForge AI">
+    </a>
+    <a class="header-cta" href="./">WorkForge</a>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <a class="doc__back" href="./"><span aria-hidden="true">&larr;</span> Back to WorkForge</a>
+    <h1>WorkForge Privacy Policy</h1>
+    <div class="doc__meta">
+      <span>Effective date: October 17, 2026</span>
+      <span>Last updated: October 17, 2026</span>
+    </div>
+    <div class="doc__body">
+      <p>WorkForge is a workplace assistant made by ConForge AI LLC (&ldquo;<strong>ConForge</strong>,&rdquo; &ldquo;<strong>we</strong>,&rdquo; &ldquo;<strong>us</strong>&rdquo;). This policy explains what personal information the WorkForge apps for iPhone, Android, Mac and Windows and the WorkForge web service collect, how we use and share it, how long we keep it, and the choices you have.</p>
+      <p>WorkForge is provided to organisations, such as your employer, which decide who can use it. Our website has its own <a href="../privacy.html">privacy policy</a>.</p>
+
+      <h2>Who We Are</h2>
+      <p>ConForge AI LLC, 4750 Sherwood Common Blvd, Baton Rouge, Louisiana 70816, United States.</p>
+      <p><strong>Privacy contact:</strong> <a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a></p>
+      <p>When your organisation gives you a WorkForge account, we handle the information in it to provide WorkForge to your organisation. Your organisation's administrators manage your account and may have their own policies about the information you put into work tools.</p>
+
+      <h2>Information We Collect</h2>
+      <h3>Account information</h3>
+      <p>Your work email address, your name, your organisation and your role, which your organisation gives us when it invites you. When you sign in we send a one-time code to your work email and keep a record of when you were last active.</p>
+      <h3>What you create in WorkForge</h3>
+      <ul>
+        <li>Notes, including their titles, text, summaries and transcripts.</li>
+        <li>Dictations: the text of what you dictate.</li>
+        <li>Your dictionary of words and your text snippets.</li>
+        <li>Meetings you record with the WorkForge desktop or web app: the recording, its transcript and the notes written from it.</li>
+        <li>Conversations with your WorkForge assistant and the files and accounts you connect to it.</li>
+      </ul>
+      <p>Notes you mark as private in the phone app stay on your device and are not synced.</p>
+      <h3>Audio and transcription on your phone</h3>
+      <p>The WorkForge phone app uses your microphone to record what you dictate and the meetings you record. By default it transcribes on your device, and the audio is not sent to us. If you choose to connect your own account with an AI provider such as OpenAI or Groq, audio and text you send for transcription or editing go directly from your phone to that provider under its own terms.</p>
+      <p>The WorkForge keyboard lets you dictate into other apps. Speaker recognition data used to tell voices apart in your recordings stays on your device.</p>
+      <h3>Calendar</h3>
+      <p>If you connect a Google or Microsoft calendar, WorkForge reads your events to recognise meetings and name your notes. Access is read-only, and you can disconnect at any time. On the phone, your Google sign-in stays on your device.</p>
+      <h3>Device information</h3>
+      <p>WorkForge asks for permission to use your microphone and to send you notifications. It does not access your contacts, photos or location.</p>
+      <h3>What we do not collect</h3>
+      <p>The WorkForge apps contain no advertising and no advertising or tracking software. We do not track you across other companies' apps or websites, and we do not use your information for advertising.</p>
+
+      <h2>How We Use Information</h2>
+      <ul>
+        <li>To provide WorkForge: signing you in, keeping your notes, dictations and settings in sync across your devices, and running your assistant.</li>
+        <li>To write meeting notes and answer your assistant requests with AI models.</li>
+        <li>To keep WorkForge secure, prevent misuse and fix problems.</li>
+        <li>To support you and your organisation, and to send you messages about your account, such as sign-in codes and invitations.</li>
+        <li>To meet our legal obligations.</li>
+      </ul>
+      <p>We do not sell your personal information, and we do not use your content to train AI models.</p>
+
+      <h2>How We Share Information</h2>
+      <p>We share personal information only as needed to run WorkForge:</p>
+      <ul>
+        <li><strong>Amazon Web Services</strong> hosts WorkForge in the United States and handles sign-in and email delivery.</li>
+        <li><strong>AI model providers.</strong> Assistant conversations and meeting transcripts are processed by AI models we reach through OpenRouter, which routes each request to a model provider that processes it to produce a response.</li>
+        <li><strong>Microsoft and Google</strong>, when you or your organisation connect their calendars or Microsoft Teams.</li>
+        <li><strong>Expo</strong> delivers updates to the phone app. It does not receive your content.</li>
+        <li><strong>Your organisation.</strong> Administrators can see who has an account, how WorkForge is used and what it costs. They cannot read your assistant conversations except through a time-limited, audited access request that you are told about.</li>
+        <li><strong>When the law requires it</strong>, or to protect the rights, safety and security of our users, the public or ConForge.</li>
+        <li><strong>In a business transfer</strong>, such as a merger or acquisition, subject to this policy.</li>
+      </ul>
+
+      <h2>Security</h2>
+      <p>Information travels between your devices and WorkForge over encrypted connections. Your notes, dictations, meetings and assistant history are encrypted at rest with a key of your own, and our storage is also encrypted with keys managed in AWS. Access to production systems is limited and logged.</p>
+
+      <h2>How Long We Keep Information</h2>
+      <p>We keep your information while your account is active. When your account is deleted, we delete your account information and content within 30 days, except where the law requires us to keep it. Backups are kept for up to 30 days and system logs for up to 30 days. A record that an account was removed may be kept in your organisation's audit log.</p>
+
+      <h2>Deleting Your Account</h2>
+      <p>In the WorkForge phone app, open <strong>Account</strong> and tap <strong>Delete Account</strong>. Your request goes to your organisation's administrators and to ConForge, and your account and content are deleted within 30 days. You can also email <a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a> from your work address, or ask your organisation's administrator.</p>
+
+      <h2>Your Choices and Rights</h2>
+      <ul>
+        <li>See, change or delete your notes, dictations and meetings in the apps.</li>
+        <li>Keep a note on your device only by marking it private.</li>
+        <li>Turn off microphone, notification and calendar access in your device settings or in WorkForge.</li>
+        <li>Ask us for a copy of your information, to correct it or to delete it.</li>
+      </ul>
+      <p>Depending on where you live, you may have further rights under laws such as the California Consumer Privacy Act or the GDPR. To use them, email <a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a>. We may need to confirm your identity and, where your organisation controls your account, work with your organisation to respond.</p>
+
+      <h2>Children</h2>
+      <p>WorkForge is a work tool for adults. It is not meant for anyone under 16, and we do not knowingly collect information from children.</p>
+
+      <h2>Where Information Is Processed</h2>
+      <p>WorkForge is hosted in the United States. If you use it from elsewhere, your information is transferred to and processed in the United States.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>We will update this page when our practices change and change the date at the top. If a change is significant, we will tell you in the app or by email.</p>
+
+      <h2>Contact Us</h2>
+      <p>ConForge AI LLC<br>4750 Sherwood Common Blvd, Baton Rouge, Louisiana 70816, United States<br><a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__logo"><img src="../assets/logo/wordmark-white.png" alt="ConForge AI"></div>
+        <p class="foot__blurb">For construction that forges ahead.</p>
+      </div>
+      <div class="foot__right">
+        <p class="foot__addr">4750 Sherwood Common Blvd, Baton Rouge, LA 70816</p>
+        <p class="foot__contact"><a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a></p>
+        <p class="foot__social"><a href="https://www.linkedin.com/company/conforge/" target="_blank" rel="noopener noreferrer" aria-label="ConForge on LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.68 1.68 0 1 0 0-3.36 1.68 1.68 0 0 0 0 3.36m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg><span>LinkedIn</span><span class="foot__arrow" aria-hidden="true">&nearr;</span></a></p>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <p class="foot__c">&copy; 2026 ConForge AI LLC</p>
+      <p class="foot__legal">
+        <a href="../privacy.html">Privacy Policy</a> <span>&middot;</span> <a href="../terms.html">Terms of Use</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
