@@ -1,8 +1,9 @@
 // Inside pages: the same world as the homepage, seen from other places. A full-screen picture opens the page; beside the text the picture becomes a panel; the last one leads on to the next page.
-import { World, clamp, lerp, smooth, ease, damp } from './world.js';
-import { loadPack } from './assets.js';
-import { Home } from './home.js';
 import { menu } from './menu.js';
+
+// the 3D is downloaded only by a page that shows it
+let World, clamp, lerp, smooth, ease, damp, loadPack, Home;
+if (document.documentElement.classList.contains('film')) [{ World, clamp, lerp, smooth, ease, damp }, { loadPack }, { Home }] = await Promise.all([import('./world.js'), import('./assets.js'), import('./home.js')]);
 
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 

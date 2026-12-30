@@ -1,10 +1,11 @@
 // Scroll is the clock. It gives one number, T (one unit per chapter), and everything on the page reads it.
-import { World, clamp, lerp, smooth, damp } from './world.js';
-import { loadPack } from './assets.js';
-import { Home } from './home.js';
 import { splitter } from './words.js';
 import { menu } from './menu.js';
 import { Chart } from './chart.js';
+
+// the 3D is downloaded only by a page that shows it
+let World, clamp, lerp, smooth, damp, loadPack, Home;
+if (document.documentElement.classList.contains('film')) [{ World, clamp, lerp, smooth, damp }, { loadPack }, { Home }] = await Promise.all([import('./world.js'), import('./assets.js'), import('./home.js')]);
 
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const PACE = [120, 260, 340, 300, 520, 650, 140, 360, 220], SLOW = [4.86, 250];

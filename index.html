@@ -83,46 +83,23 @@
 }
 </script>
 <!-- /seo -->
+<script>
+// the film needs a graphics chip and motion; without them the page is a plain, complete document
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) { document.documentElement.classList.add('film'); if (location.hash && location.hash !== '#top') document.documentElement.classList.add('lit'); document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="data/core.json" as="fetch" crossorigin>'); } } catch (e) {}
+if (!document.documentElement.classList.contains('film')) document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="img/home-1.webp" imagesrcset="img/home-1-960.webp 960w, img/home-1.webp 1920w" imagesizes="(max-width:900px) 107vw, 100vw" fetchpriority="high">');
+</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/edit.css">
-<script>
-// the film needs a graphics chip and motion; without them the page is a plain, complete document
-try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) { document.documentElement.classList.add('film'); if (location.hash && location.hash !== '#top') document.documentElement.classList.add('lit'); document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="data/core.json" as="fetch" crossorigin>'); } } catch (e) {}
-</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <link rel="modulepreload" href="js/main.js">
-<link rel="modulepreload" href="js/world.js">
-<link rel="modulepreload" href="lib/three.module.js">
-<link rel="modulepreload" href="lib/three.core.js">
-<link rel="modulepreload" href="js/ink.js">
-<link rel="modulepreload" href="js/post.js">
-<link rel="modulepreload" href="js/soil.js">
-<link rel="modulepreload" href="js/cloud.js">
-<link rel="modulepreload" href="js/assets.js">
-<link rel="modulepreload" href="js/home.js">
-<link rel="modulepreload" href="js/film.js">
-<link rel="modulepreload" href="js/kit.js">
-<link rel="modulepreload" href="js/build.js">
-<link rel="modulepreload" href="js/shots/hero.js">
-<link rel="modulepreload" href="js/shots/ground.js">
-<link rel="modulepreload" href="js/shots/plan.js">
-<link rel="modulepreload" href="js/shots/sheet.js">
-<link rel="modulepreload" href="js/shots/way.js">
-<link rel="modulepreload" href="js/shots/core.js">
-<link rel="modulepreload" href="js/shots/mind.js">
-<link rel="modulepreload" href="js/shots/board.js">
-<link rel="modulepreload" href="js/shots/pages.js">
-<link rel="modulepreload" href="js/shots/dig.js">
-<link rel="modulepreload" href="js/shots/hats.js">
-<link rel="modulepreload" href="js/shots/office.js">
-<link rel="modulepreload" href="js/shots/kinds.js">
-<link rel="modulepreload" href="js/shots/city.js">
-<link rel="modulepreload" href="js/shots/road.js">
 <link rel="modulepreload" href="js/words.js">
 <link rel="modulepreload" href="js/menu.js">
 <link rel="modulepreload" href="js/chart.js">
+<script>
+if (document.documentElement.classList.contains('film')) for (const m of ['js/world.js','lib/three.module.js','lib/three.core.js','js/ink.js','js/post.js','js/soil.js','js/cloud.js','js/assets.js','js/home.js','js/film.js','js/kit.js','js/build.js','js/shots/hero.js','js/shots/ground.js','js/shots/plan.js','js/shots/sheet.js','js/shots/way.js','js/shots/core.js','js/shots/mind.js','js/shots/board.js','js/shots/pages.js','js/shots/dig.js','js/shots/hats.js','js/shots/office.js','js/shots/kinds.js','js/shots/city.js','js/shots/road.js']) document.head.insertAdjacentHTML('beforeend', `<link rel="modulepreload" href="${m}">`);
+</script>
 </head>
 <body>
 <a class="skip" href="#ground">Skip to content</a>
@@ -154,14 +131,14 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
 <main>
 <div id="film">
   <section class="act" id="top" aria-label="Introduction">
-    <img class="back" src="img/home-1.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-1.webp" srcset="img/home-1-960.webp 960w, img/home-1.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h1 class="d1" data-in="-1,.50"><span class="ln">Building the intelligence</span><span class="ln">for the built world.</span></h1>
     <p class="body" data-in="-1,.32" style="--d:.28s">Heavy civil works, data centers, and large industrial projects all start on rough ground: scattered knowledge, disconnected systems, and skill that is hard to scale. ConForge AI is the intelligence that clears the way.</p>
     <a class="btn" data-in="-1,.32" style="--d:.62s" href="how-it-works.html">Explore ConForge AI</a>
   </section>
 
   <section class="act" id="ground" aria-label="Rough ground">
-    <img class="back" src="img/home-2.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-2.webp" srcset="img/home-2-960.webp 960w, img/home-2.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="d2" data-in=".97,1.84"><span class="ln">Construction runs on</span><span class="ln">rough ground.</span></h2>
     <p class="body" data-in="1.02,1.84" style="--d:.12s">Knowledge sits in documents and in people’s heads. Systems don’t talk to each other. Expertise is hard to scale and skilled hands are scarce.</p>
     <ul class="plain" id="found"><li>Paperwork</li><li>Field crews</li><li>Machinery</li><li>Laser scanners</li><li>Cameras</li><li>Drones</li><li>Engineering knowledge</li><li>Disconnected data</li></ul>
@@ -169,7 +146,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   </section>
 
   <section class="act" id="two" aria-label="Thinking and doing">
-    <img class="back" src="img/home-3.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-3.webp" srcset="img/home-3-960.webp 960w, img/home-3.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="lead state" data-in="2.02,2.44">Everything people build rests on two abilities: thinking and doing.</h2>
     <div class="pair">
       <div class="word" data-in="2.07,2.44"><h3 class="d1">Thinking</h3><p class="lead">Understanding the work, planning it, making the calls.</p></div>
@@ -179,7 +156,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   </section>
 
   <section class="act mid" id="way" aria-label="ConForge AI clears the way">
-    <img class="back" src="img/home-way.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-way.webp" srcset="img/home-way-960.webp 960w, img/home-way.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="d1 one" data-in="3.10,3.88">ConForge AI clears the way.</h2>
     <p class="lead" data-in="3.16,3.88" style="--d:.12s">ConForge AI is building the intelligence construction runs on, one brain that learns how skilled people plan, decide, and build, and puts the skill to work on every project.</p>
     <p class="lead then" data-in="3.52,3.88">The result is outcome as a service: heavy civil works, data centers, and industrial projects can be built faster, safer, and at lower cost, with people in charge.</p>
@@ -189,17 +166,17 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   <section id="chart" aria-label="The three parts of ConForge AI">
     <div class="stage">
       <svg class="wires" aria-hidden="true"><path class="w0"/><path class="w1"/><path class="w2"/></svg>
-      <div class="mark"><img src="img/wordmark-large.png" alt="ConForge AI" width="2700" height="330"><span class="rule" aria-hidden="true"></span></div>
+      <div class="mark"><img src="img/wordmark-large.webp" alt="ConForge AI" width="2700" height="330"><span class="rule" aria-hidden="true"></span></div>
       <ol class="nodes">
         <li class="n0"><a href="super-intelligence.html"><span class="k">01</span><h3>ConForge Super Intelligence</h3><p>The AI operating system for your entire company.</p></a></li>
         <li class="n1"><a href="motion-sense-labs.html"><span class="k">02</span><h3>Motion Sense Labs</h3><p>Research into physical AI: site sensing, autonomous equipment, humanoid robots, and drones.</p></a></li>
-        <li class="n2"><a href="https://www.leveraige.biz" target="_blank" rel="noopener"><span class="k">03</span><img class="lv" src="img/leveraige-logo.png" alt="Leveraige" width="640" height="152"><p>The people who put it to work: specialists who adopt, implement, and run it on real projects.</p></a></li>
+        <li class="n2"><a href="https://www.leveraige.biz" target="_blank" rel="noopener"><span class="k">03</span><img class="lv" src="img/leveraige-logo.webp" alt="Leveraige" width="640" height="152"><p>The people who put it to work: specialists who adopt, implement, and run it on real projects.</p></a></li>
       </ol>
     </div>
   </section>
 
   <section class="act" id="si" aria-label="ConForge Super Intelligence">
-    <img class="back" src="img/home-4.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-4.webp" srcset="img/home-4-960.webp 960w, img/home-4.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="d2" data-in="4.005,4.83"><span class="ln">ConForge</span><span class="ln">Super Intelligence</span></h2>
     <div class="slot">
       <p class="body" data-in="4.02,4.36" style="--d:.12s">An AI operating system that learns how a company’s best people plan, estimate, and decide, then drafts that work across every project for a person to approve.</p>
@@ -227,7 +204,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   </section>
 
   <section class="act" id="msl" aria-label="Motion Sense Labs">
-    <img class="back" src="img/home-5.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-5.webp" srcset="img/home-5-960.webp 960w, img/home-5.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="d2" data-in="5.03,5.93"><span class="ln">Teaching machines</span><span class="ln">how to build.</span></h2>
     <p class="body" data-in="5.05,5.93" style="--d:.12s">Motion Sense Labs is ConForge AI’s research lab for physical AI. It studies and tests emerging technology, from site sensing and autonomous equipment to humanoid robots and drones, to learn where each can help on site.</p>
     <ul class="steps" id="steps" data-in="5.16,5.93">
@@ -239,15 +216,15 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   </section>
 
   <section class="act" id="lev" aria-label="Leveraige">
-    <img class="back" src="img/home-6.webp" alt="" loading="lazy" width="1920" height="1080">
-    <img class="levlogo" data-in="6.04,6.92" src="img/leveraige-logo.png" alt="Leveraige" width="640" height="152">
+    <img class="back" src="img/home-6.webp" srcset="img/home-6-960.webp 960w, img/home-6.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
+    <img class="levlogo" data-in="6.04,6.92" src="img/leveraige-logo.webp" alt="Leveraige" width="640" height="152">
     <h2 class="d2" data-in="6.06,6.92"><span class="ln">The people who</span><span class="ln">put it to work.</span></h2>
     <p class="lead" data-in="6.09,6.92" style="--d:.12s">Leveraige: engineering, digital construction, and technology specialists who help organizations adopt, implement, and run these capabilities on real projects.</p>
     <a class="more" data-in="6.13,6.92" href="https://www.leveraige.biz" target="_blank" rel="noopener">Visit Leveraige <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l8-8M5 3h6v6"/></svg></a>
   </section>
 
   <section class="act" id="work" aria-label="Four kinds of work">
-    <img class="back" src="img/home-work.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-work.webp" srcset="img/home-work-960.webp 960w, img/home-work.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="lead" data-in="7.03,7.94">Built for the projects that matter most: every kind of large, complex construction.</h2>
     <ul class="kinds" id="kinds" data-in="7.05,7.94" style="--d:.12s">
       <li><button type="button" data-to="7.17"><h3>Heavy civil</h3><p class="body">Where sequence, ground conditions, and safety decide everything.</p><p class="cap">Bridges, dams, tunnels, earthworks</p></button></li>
@@ -258,7 +235,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   </section>
 
   <section class="act mid" id="one" aria-label="One site">
-    <img class="back" src="img/home-7.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-7.webp" srcset="img/home-7-960.webp 960w, img/home-7.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
     <h2 class="d1" data-in="8.13,8.97"><span class="ln">One site.</span><span class="ln">Working as one.</span></h2>
     <p class="body" data-in="8.18,8.97" style="--d:.12s">From the back office to physical execution, ConForge AI is the intelligence connecting people, machines, and systems. Not one more tool on the site.</p>
     <p class="cap note" data-in="8.26,8.97">A vision of where ConForge AI is headed, not a list of what is available today.</p>
@@ -275,7 +252,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
 </section>
 
 <section class="flow" id="road" aria-label="Careers">
-    <img class="back" src="img/home-8.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img class="back" src="img/home-8.webp" srcset="img/home-8-960.webp 960w, img/home-8.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
   <div class="stay" id="careers">
     <h2 class="d1 oneline" data-in="9.4,99">The road keeps going.</h2>
     <p class="lead" data-in="9.4,99" style="--d:.12s">The hardest problems in construction AI are still open. ConForge AI is looking for people who want to build what comes next.</p>
@@ -292,7 +269,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   <address>ConForge AI LLC<br>4750 Sherwood Common Blvd<br>Baton Rouge, LA 70816<br><a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a></address>
   <ul><li><a href="how-it-works.html">About us</a></li><li><a href="super-intelligence.html">Super Intelligence</a></li><li><a href="motion-sense-labs.html">Motion Sense Labs</a></li><li><a href="https://www.leveraige.biz" target="_blank" rel="noopener">Leveraige</a></li><li><a href="careers.html">Open roles</a></li></ul>
   <ul><li><a href="https://www.linkedin.com/company/conforge/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.conforgeai.com/privacy.html" target="_blank" rel="noopener">Privacy</a></li><li><a href="https://www.conforgeai.com/terms.html" target="_blank" rel="noopener">Terms</a></li></ul>
-  <img class="mark" src="img/wordmark-large.png" alt="" width="2700" height="330" loading="lazy">
+  <img class="mark" src="img/wordmark-large.webp" alt="" width="2700" height="330" loading="lazy">
   <p class="cap">© 2026 ConForge AI LLC</p>
 </footer>
 <script src="lib/lenis.min.js"></script>
