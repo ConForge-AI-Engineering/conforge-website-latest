@@ -3,8 +3,6 @@ const { RegistrationError } = require("../_lib/hackathon/registration");
 const { createNotionRegistrationStore } = require("../_lib/hackathon/notion-registration-store");
 
 const HONEYPOT_FIELD = "hp_k7";
-// conforge.si is a static site with its own copy of the hackathon page; it posts here from another origin.
-const ALLOWED_ORIGIN = "https://conforge.si";
 
 function looksAutomated(body) {
   return Boolean(body && typeof body === "object" && body[HONEYPOT_FIELD]);
@@ -18,18 +16,7 @@ function buildRegisterParticipant() {
   return makeRegisterParticipant(store);
 }
 
-function allowCrossOrigin(req, res) {
-  res.setHeader("Vary", "Origin");
-  if (req.headers.origin !== ALLOWED_ORIGIN) return;
-  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
-  res.setHeader("Access-Control-Allow-Methods", "POST");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-}
-
 module.exports = async function handler(req, res) {
-  allowCrossOrigin(req, res);
-  // Browsers send this preflight before a cross-origin JSON POST.
-  if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });

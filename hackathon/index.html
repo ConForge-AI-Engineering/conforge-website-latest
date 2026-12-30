@@ -839,7 +839,7 @@ document.documentElement.classList.add('js');
    REGISTRATION_ENDPOINT: a URL that accepts a POST with JSON and stores the sign-up.
    REGISTRATION_EMAIL:    the inbox that receives sign-ups (used for "Send by email").
    ============================================================ */
-var CONFIG = { REGISTRATION_ENDPOINT: location.hostname === "conforge.si" ? "https://www.conforgeai.com/api/hackathon/register" : "/api/hackathon/register", REGISTRATION_EMAIL: "careers@conforgeai.com" };
+var CONFIG = { REGISTRATION_ENDPOINT: "/api/hackathon/register", REGISTRATION_EMAIL: "careers@conforgeai.com" };
 {
 var $=function(id){return document.getElementById(id)};
 var root=document.documentElement;

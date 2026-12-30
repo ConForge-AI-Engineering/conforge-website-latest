@@ -1,31 +1,10 @@
 {
-  "headers": [
-    {
-      "source": "/assets/film/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/assets/(logo|portraits|visuals)/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
-      ]
-    },
-    {
-      "source": "/(workforge|hackathon)(/?)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    },
-    {
-      "source": "/(.*).html",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    }
-  ],
   "redirects": [
-    { "source": "/forge-claw(/?)", "destination": "/workforge", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "(www\\.)?conforgeai\\.com" }],
+      "destination": "https://conforge.si/:path*",
+      "permanent": false
+    }
   ]
 }
