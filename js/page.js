@@ -59,9 +59,13 @@ function start(hold) {
   const fine = matchMedia('(pointer:fine)').matches, ptr = { x: 0, y: 0 }; if (fine && window.Lenis) hold.lenis = new window.Lenis({ lerp: .11, wheelMultiplier: .95 }); window.__lenis = hold.lenis;
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   const list = [$('.open'), ...steps, $('.next')].filter(Boolean).map(el => ({ el, scene: el.dataset.scene, full: !el.matches('.b'), panel: el.matches('.b') && !el.closest('.wide') }));
-  let bytes = 0; loadPack('data/core.json', 4.1e6, n => { bytes += n; $('#load').style.setProperty('--l', clamp(bytes / 4.1e6 * .96, 0, .96)); }).then(core => {
+  loadPack('data/core.json', 4.1e6, f => $('#load').style.setProperty('--l', f * .96)).then(core => {
     const home = new Home(world, core); home.intro = 1;
     const pins = SEEN.map(([name, at, left]) => { const el = document.createElement('div'), s = document.createElement('span'); el.className = left ? 'pin left' : 'pin'; s.textContent = name; el.append(s); document.body.append(el); return { el, at: world.cam.position.clone().set(...at) }; }), P = {};
+    // the second download holds what chapters six to nine and the closing road are made of: ask for it two parts of the page before the first of those
+    const times = () => list.map(b => SCENES[b.scene].t).flat(), later = t => t && (t[1] >= 6 && t[0] < 9 || t[1] >= 9.86);
+    const need = list.findIndex(b => later(SCENES[b.scene].t) || b.full && later(SCENES[b.scene].next));
+    let asked = false; const more = () => { asked = true; loadPack('data/kinds.json', 1.55e6).then(q => { home.kinds(q); if (pace < .2 && !over) home.warm(times()); }).catch(() => {}); };
     let cur = 0, k = 0, p = 0, panel = false, last = performance.now(), begun = 0, wide = innerWidth, wait, over = false, pace = 0;
     // a machine that cannot run the film gets the plain page, at the same place
     const plain = () => { over = true; const here = list[cur].el; hold.lenis?.destroy(); hold.lenis = null; root.classList.remove('film', 'ready', 'panel'); head.classList.remove('away'); first.style.opacity = ''; pins.forEach(o => o.el.remove()); world.gone = true; world.r.dispose(); measure(); here.scrollIntoView(); };
@@ -72,6 +76,7 @@ function start(hold) {
       const y = scrollY, J = window.jump, [s0, s1] = place.split, [n0, n1] = place.next, turn = vh * (narrow.matches ? .74 : .5);
       if (!J && (y > s1 && y + vh < n0 || y > n1)) return;                                                  // the picture is out of sight
       let n = 0; if (y > s1) n = list.length - 1; else if (y > s0 - vh * .62) { n = 1; place.steps.forEach(([top], i) => { if (y + turn > top) n = i + 1; }); }
+      if (!asked && need >= 0 && n >= need - 2) more();
       // the words of a whole-screen scene come and go with its picture
       steps.forEach((e, i) => { if (!list[i + 1].panel) e.classList.toggle('on', !!begun && n === cur && cur === i + 1 && k > .3 && y < s1 - vh * .42); });
       // one picture goes dark, the next one lights up
@@ -82,7 +87,7 @@ function start(hold) {
       const seen = !J && b.scene === 'under' && k > .7, r = seen && gl.getBoundingClientRect(), low = seen && narrow.matches ? b.el.querySelector('.in').lastElementChild.getBoundingClientRect().bottom + 16 : 0; pins.forEach((o, i) => { if (seen) { world.project(o.at, P); o.el.style.transform = `translate3d(${(r.left + P.x * r.width).toFixed(1)}px,${(r.top + P.y * r.height).toFixed(1)}px,0)`; o.el.style.setProperty('--d', i * .14 + 's'); } o.el.classList.toggle('on', seen && P.x > .08 && P.x < .84 && r.top + P.y * r.height > low); });
       if (!begun) { begun = now; $('#load').style.setProperty('--l', 1); setTimeout(() => { root.classList.add('ready'); window.ready = true; measure(); }, 160); }
     };
-    requestAnimationFrame(frame); window.H = home; window.W = world; loadPack('data/kinds.json', 1.55e6).then(q => home.kinds(q)).catch(() => {}).then(() => { if (pace < .2 && !over) home.warm(list.map(b => SCENES[b.scene].t).flat()); });
+    requestAnimationFrame(frame); window.H = home; window.W = world; if (need < 0 || need > 2) home.warm(times());
   }).catch(e => { console.error(e); root.classList.remove('film', 'panel'); });
 }
 

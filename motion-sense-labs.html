@@ -249,9 +249,38 @@
 <script>
 document.documentElement.classList.add('js');
 // the moving pictures need WebGL 2 and motion; without them the page is a plain, complete document
-try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) document.documentElement.classList.add('film'); } catch (e) {}
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) document.documentElement.classList.add('film'); document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="data/core.json" as="fetch" crossorigin>'); } catch (e) {}
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<link rel="modulepreload" href="js/page.js">
+<link rel="modulepreload" href="js/world.js">
+<link rel="modulepreload" href="lib/three.module.js">
+<link rel="modulepreload" href="lib/three.core.js">
+<link rel="modulepreload" href="js/ink.js">
+<link rel="modulepreload" href="js/post.js">
+<link rel="modulepreload" href="js/soil.js">
+<link rel="modulepreload" href="js/cloud.js">
+<link rel="modulepreload" href="js/assets.js">
+<link rel="modulepreload" href="js/home.js">
+<link rel="modulepreload" href="js/film.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/build.js">
+<link rel="modulepreload" href="js/shots/hero.js">
+<link rel="modulepreload" href="js/shots/ground.js">
+<link rel="modulepreload" href="js/shots/plan.js">
+<link rel="modulepreload" href="js/shots/sheet.js">
+<link rel="modulepreload" href="js/shots/way.js">
+<link rel="modulepreload" href="js/shots/core.js">
+<link rel="modulepreload" href="js/shots/mind.js">
+<link rel="modulepreload" href="js/shots/board.js">
+<link rel="modulepreload" href="js/shots/pages.js">
+<link rel="modulepreload" href="js/shots/dig.js">
+<link rel="modulepreload" href="js/shots/hats.js">
+<link rel="modulepreload" href="js/shots/office.js">
+<link rel="modulepreload" href="js/shots/kinds.js">
+<link rel="modulepreload" href="js/shots/city.js">
+<link rel="modulepreload" href="js/shots/road.js">
+<link rel="modulepreload" href="js/menu.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

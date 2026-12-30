@@ -42,6 +42,7 @@ const floors = $$('#floors li'), steps = $$('#steps li'), found = $$('#found li'
 
 function words(T, home, world, lit) {
   items.forEach(i => set(i, lit && T >= i.a && T < i.b)); acts.forEach(a => set(a, T >= a.a && T < a.b));
+  if (lit) root.classList.add('lit');
   if (T > 3.9 && T < 5) $('#floors').classList.toggle('all', T >= 4.80); if (T > 3.9 && T < 5) floors.forEach((li, i) => { const a = LAYERS[i], b = LAYERS[i + 1]; li.classList.toggle('on', (i === 0 || T >= a) && (i === 4 || T < b)); li.style.setProperty('--p', clamp((T - a) / (b - a)).toFixed(3)); });
   if (T > 4.84 && T < 5.02) { beats.forEach((li, i) => { li.classList.toggle('on', T >= (i ? BEATS[i] : 0) && T < BEATS[i + 1]); li.classList.toggle('was', T >= BEATS[i + 1]); }); $('#draft').classList.toggle('ask', T >= BEATS[3]); }
   if (T > 4.95 && T < 6) STEPS.forEach(([a, b], i) => { steps[i].classList.toggle('on', (i === 0 || T >= a) && (i === 2 || T < b)); steps[i].style.setProperty('--p', clamp((T - a) / (b - a)).toFixed(3)); });
@@ -67,9 +68,10 @@ function start() {
   const fine = matchMedia('(pointer:fine)').matches, ptr = { x: 0, y: 0 }, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (fine && window.Lenis && !still) lenis = new window.Lenis({ lerp: .11, wheelMultiplier: .95 });
   measure(); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  addEventListener('scroll', () => { if (scrollY > vh * .3) root.classList.add('lit'); }, { passive: true });    // scrolled on before the film arrived
   if (!still) addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   document.fonts.ready.then(split);
-  const TOTAL = 4.1e6; let bytes = 0; const got = n => { bytes += n; $('#load').style.setProperty('--l', clamp(bytes / TOTAL * .96, 0, .96)); };
+  const TOTAL = 4.1e6; const got = f => $('#load').style.setProperty('--l', f * .96);       // f: share of the pack received, 0 to 1
   // never leave a visitor on an empty screen: if the film is not ready in time, the plain page takes its place
   const giveUp = setTimeout(() => { if (window.ready) return; gaveUp = true; chart.off(); lenis?.destroy(); lenis = null; root.classList.remove('film'); film.style.height = ''; quiet(); }, 22000);
   loadPack('data/core.json', TOTAL, got).then(core => {
@@ -77,17 +79,20 @@ function start() {
     const home = new Home(world, core), head = $('header'); let T = toT(scrollY), last = performance.now(), begun = 0, wide = innerWidth, first = true, was = 0, wait, over = false, pace = 0;
     // a machine that cannot run the film gets the plain page, at the same place
     const plain = () => { over = true; chart.off(); const here = acts.find(a => a.on)?.el; lenis?.destroy(); lenis = null; root.classList.remove('film', 'ready'); head.classList.remove('away'); film.style.height = ''; split.undo(); quiet(); world.gone = true; world.r.dispose(); here?.scrollIntoView(); };
-    const size = () => world.size(innerWidth, innerHeight); size(); const rest = loadPack('data/kinds.json', 1.55e6).then(k => home.kinds(k)).catch(() => {});
+    const size = () => world.size(innerWidth, innerHeight); size();
+    // the second download (office people, the four kinds of work, the bridge) is first seen from chapter six: ask for it once the visitor is on the way there
+    let asked = false; const more = () => { asked = true; loadPack('data/kinds.json', 1.55e6).then(k => { home.kinds(k); if (!over && pace < .2) home.warm([6.5, 7.1, 7.4, 7.6, 7.9, 8.5, 10.5]); }).catch(() => {}); };
     addEventListener('resize', () => { if (over || !fine && innerWidth === wide && Math.abs(innerHeight - vh) < 140) return; wide = innerWidth; clearTimeout(wait); wait = setTimeout(() => { const t = T; chart.sized = ''; split(); [...pins, ...spots].forEach(p => { p.wide = undefined; }); measure(); size(); if (t < 9) go(toY(t), true); }, 120); });
     if (location.hash) requestAnimationFrame(() => { const id = location.hash.slice(1); if (document.getElementById(id)) go(place(id), true); });
     const frame = now => {
       if (over) return; requestAnimationFrame(frame); const raw = pace = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (document.hidden) return; lenis?.raf(now);
       const sy = scrollY; if (Math.abs(sy - was) > 4) { head.classList.toggle('away', sy > was && toT(sy) > 9.03 && toT(sy) < 9.97); was = sy; }
+      if (!asked && toT(sy) > 2) more();
       if (sy > road.offsetTop + road.offsetHeight + vh * .4) { chart.run(sy, holdY); return; }        // the film is out of sight
       const goal = window.jump ?? toT(sy); T = window.jump !== undefined || Math.abs(goal - T) > 1.2 ? goal : damp(T, goal, fine ? 16 : 11, dt);
       home.intro = begun ? still ? 1 : Math.max(smooth((now - begun) / 3600), clamp(T * 2.5)) : 0; if (begun && now - begun > 1500 && world.keepUp(raw)) return plain();
       if (Math.abs(goal - T) > 2e-4 || window.jump !== undefined) rested = now; world.crisp(now - rested > 450); home.update(T, dt, ptr); world.render(still ? 0 : dt); words(T, home, world, begun && now - begun > 420); chart.run(sy, holdY);
-      if (first) { first = false; $('#load').style.setProperty('--l', 1); setTimeout(() => { begun = performance.now(); root.classList.add('ready'); window.ready = true; const t = performance.now(); rest.then(() => requestAnimationFrame(() => { if (!over && performance.now() - t < 9e3 && pace < .2) home.warm(); })); }, 260); }
+      if (first) { first = false; $('#load').style.setProperty('--l', 1); setTimeout(() => { begun = performance.now(); root.classList.add('ready'); window.ready = true; requestAnimationFrame(() => { if (!over && pace < .2) home.warm(); }); }, 260); }
     };
     requestAnimationFrame(frame); window.H = home; window.W = world; window.toY = toY; window.holds = () => holdY;
   }).catch(e => { console.error(e); chart.off(); root.classList.remove('film'); film.style.height = ''; });
