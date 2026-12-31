@@ -1,21 +1,1155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-58C7ZRN7"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Louisiana Construction Hackathon | ConForge AI</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="canonical" href="https://www.conforgeai.com/hackathon">
-<script>location.replace('https://www.conforgeai.com/hackathon' + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=https://www.conforgeai.com/hackathon">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Louisiana Construction Hackathon by ConForge</title>
+<meta name="description" content="Two days, up to 60 builders, January 16–17, 2027. Build working AI for construction with real problems, anonymized data, mentors and $3,500 in cash prizes. Presented by Five-S Group.">
+<meta property="og:title" content="Louisiana Construction Hackathon by ConForge">
+<meta property="og:description" content="January 16–17, 2027. Build working AI for construction in one weekend. Presented by Five-S Group.">
+<meta name="theme-color" content="#0E1320">
+<link rel="icon" type="image/png" href="/hackathon/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  ConForge AI: plain, declarative, construction-literate. No exclamation marks, no emoji.
+   IDEA   the page is built live: labelled agent cursors type every headline and drag out every card,
+          the way a hackathon team builds a demo in a weekend.
+   PICTURE the hero's agent workflow: data kits flow into a team's agent and out as jobsite outputs.
+   COLOUR+TYPE ConForge AI tokens on ink: purple #5929D6 (text lifted to #B9A4F0 on dark), canvas #F7F8FA bands, forge green as signal only. Roboto + Nunito.
+   LAYOUT 1080px column, mostly ink bands with canvas interludes; borders over shadows; the arrow rule on every section label. */
+:root{
+  color-scheme:dark;
+  --p50:#F5F2FD;--p100:#E8E1F9;--p200:#CDBFF3;--p300:#AC94EA;--p400:#825EE0;--p500:#5929D6;--p600:#4922AF;--p700:#391A89;--p900:#190B3C;
+  --a200:#B6D4CE;--a500:#0B6E5B;--at:#7FC7B5;
+  --canvas:#F7F8FA;--n200:#EDEFF3;--n300:#D7DBE3;--n400:#9AA3B2;--n500:#6B7280;--n600:#374151;--ink:#111827;
+  --bg:#0E1320;--card:#161D2D;--card2:#1B2336;--line:#232C3E;--line2:#33405A;--tx:#F3F5F8;--tx2:#C9CFD9;--tx3:#9AA3B2;--pt:#B9A4F0;--ptint:#221B3F;
+  --danger:#F08A92;--danger-l:#B4222E;
+  --fh:'Roboto','Helvetica Neue',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fb:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fm:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r-sm:7px;--r-md:10px;--r-lg:12px;--r-xl:14px;--r-2xl:18px;--pill:99px;
+  --ease:cubic-bezier(.22,.61,.36,1);--fast:.18s;--base:.2s;--slow:.6s;--draw:.9s;
+  --max:1080px;--gut:28px;--sec:clamp(72px,9vw,120px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{position:relative;background:var(--bg);color:var(--tx);font:400 17px/1.65 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--pt);text-decoration:none}a:hover{color:var(--p200)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pt);outline-offset:3px;border-radius:4px}
+.light :focus-visible{outline-color:var(--p500)}
+.wrap{max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+@media(max-width:620px){:root{--gut:20px}}
+@media(min-width:1600px){:root{--max:1200px}}
+@media(max-width:360px){:root{--gut:16px}.btn{font-size:14.5px}}
+::selection{background:var(--p500);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--fh);font-weight:500;color:var(--tx);text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
+h1 b,h2 b{font-weight:500;color:var(--pt)}
+.lede{font-size:18px;line-height:1.6;color:var(--tx3);max-width:58ch;text-wrap:pretty}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.label{font:800 12px/1.4 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.num{font-family:var(--fh);font-variant-numeric:tabular-nums}
+.light{background:var(--canvas);color:var(--ink)}
+.light h2,.light h3{color:var(--ink)}.light h2 b{color:var(--p500)}.light .lede{color:var(--n500)}
+/* section label: [01] name + arrow rule */
+.eyebrow{display:flex;align-items:center;gap:12px;font:800 11.5px/1.4 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--pt);white-space:nowrap;margin-bottom:20px}
+.eyebrow .ix{font-family:var(--fm);font-weight:400;letter-spacing:.04em;color:var(--tx3)}
+.light .eyebrow{color:var(--p500)}.light .eyebrow .ix{color:var(--n500)}
+.rule{position:relative;flex:1;max-width:200px;height:1px;background:var(--line2)}
+.light .rule{background:var(--n300)}
+.rule i{position:absolute;inset:0;background:var(--pt);transform-origin:left;transition:transform var(--draw) var(--ease) .2s}
+.light .rule i{background:var(--p500)}
+.rule::after{content:"";position:absolute;right:0;top:-3.5px;border:4px solid transparent;border-left-color:var(--pt);transition:opacity var(--draw) var(--ease) .2s,transform var(--draw) var(--ease) .2s}
+.light .rule::after{border-left-color:var(--p500)}
+.js .eyebrow:not(.drawn) .rule i{transform:scaleX(0)}
+.js .eyebrow:not(.drawn) .rule::after{opacity:0;transform:translateX(-14px)}
+.shead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.shead .lede{justify-self:start}
+@media(max-width:860px){.shead{grid-template-columns:minmax(0,1fr)}}
+section.band{padding:var(--sec) 0;position:relative}
+/* buttons: purple fill, arrow tile */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 6px 6px 18px;border-radius:var(--r-md);border:1px solid transparent;font:700 15.5px/1.2 var(--fb);cursor:pointer;white-space:nowrap;transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+.btn .tile{width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;transition:transform var(--base) var(--ease)}
+.btn .tile svg{width:17px;height:17px}
+.btn:hover .tile{transform:translateX(2px)}
+.btn-p{background:var(--p500);border-color:var(--p500);color:#fff}.btn-p .tile{background:rgba(17,24,39,.32)}
+.btn-p:hover{background:var(--p600);border-color:var(--p600);color:#fff}.btn-p:active{background:var(--p700)}
+.btn-g{background:var(--card);border-color:var(--line2);color:var(--tx)}.btn-g .tile{background:var(--card2);color:var(--tx2)}
+.btn-g:hover{border-color:var(--p300);color:#fff}
+.light .btn-g{background:#fff;border-color:var(--n300);color:var(--n600)}.light .btn-g .tile{background:var(--n200);color:var(--n600)}
+.btn-sm{min-height:42px;font-size:14.5px;padding:4px 4px 4px 14px;gap:10px}.btn-sm .tile{width:32px;height:32px}
+.btn-plain{padding:10px 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);transition:border-color var(--fast) var(--ease),transform var(--base) var(--ease)}
+.card.hov:hover{border-color:var(--pl,#5B45B0);transform:translateY(-2px)}
+.light .card{background:#fff;border-color:var(--n200)}
+/* ---------- build engine states ---------- */
+.ch{display:inline!important}
+.js .bwait .ch:not(.on){opacity:0}
+.js .bdraw{clip-path:inset(0 100% 100% 0 round 14px)}
+.js .bdraw.go{clip-path:inset(0 0 0 0 round 0px);transition:clip-path .62s var(--ease)}
+.js .bfade{opacity:0;transform:translateY(14px)}
+.js .bfade.go{opacity:1;transform:none;transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}
+#curs{position:absolute;left:0;top:0;width:0;height:0;z-index:45;pointer-events:none}
+.cur{position:absolute;left:0;top:0;transition:transform .42s var(--ease),opacity .3s var(--ease);will-change:transform}
+.cur svg{position:absolute;left:-2px;top:-2px;width:18px;height:18px;display:none}
+.cur.m-ptr .s-ptr,.cur.m-beam .s-beam,.cur.m-x .s-x{display:block}
+.cur .s-beam{left:-9px;top:-11px;width:18px;height:24px}
+.cur .s-x{left:-9px;top:-9px}
+.cur .tag{position:absolute;left:14px;top:16px;font:800 11px/1 var(--fb);letter-spacing:.02em;padding:5px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.cur .dim{position:absolute;left:14px;top:-4px;font:500 10.5px/1 var(--fm);padding:4px 6px;border-radius:5px;background:var(--a500);color:#fff;white-space:nowrap;display:none}
+.cur.m-x .dim{display:block}.cur.m-x .tag{top:20px}
+.cur.fast{transition:transform .06s linear,opacity .3s var(--ease)}
+.skip{position:fixed;right:18px;bottom:18px;z-index:60;display:none;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:var(--r-md);border:1px solid var(--line2);background:rgba(22,29,45,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tx);font:700 14px/1 var(--fb);cursor:pointer}
+.skip:hover{border-color:var(--p300)}
+.skip svg{width:16px;height:16px;color:var(--pt)}
+.js .skip.show{display:inline-flex}
+.mcta{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:var(--r-lg);border:1px solid var(--line2);background:rgba(22,29,45,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px -12px rgba(0,0,0,.6);transform:translateY(150%);transition:transform .3s var(--ease)}
+.mcta b{display:block;font:700 14px/1.2 var(--fb);color:var(--tx)}.mcta span{display:block;font-size:12.5px;color:var(--tx3)}
+.mcta.show{transform:none}
+@media(max-width:760px){.mcta{display:flex}.skip{bottom:calc(84px + env(safe-area-inset-bottom));right:10px}footer{padding-bottom:84px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>(function(){var d=document.documentElement;d.classList.add("js");var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,s=false;try{s=sessionStorage.getItem("cf-skip")==="1"}catch(e){}if(!r&&!s)d.classList.add("building")})()</script>
+<style>.building [data-b]:not(.ready){visibility:hidden}</style>
 </head>
 <body>
-<p><a href="https://www.conforgeai.com/hackathon">Go to the Louisiana Construction Hackathon</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path class="v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4zM19 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></g></symbol><symbol id="t-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></g></symbol><symbol id="t-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></g></symbol><symbol id="t-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></g></symbol><symbol id="t-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></g></symbol><symbol id="t-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></g></symbol><symbol id="t-pkg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.5 4.2M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></g></symbol><symbol id="t-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-4 0M2.5 13 5 7c.7-1.3 1.4-2 3-2M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></g></symbol><symbol id="t-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></g></symbol><symbol id="t-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></g></symbol><symbol id="t-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></g></symbol><symbol id="t-rfi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 3M12 14.5h.01"/></g></symbol><symbol id="t-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4z"/><rect x="2" y="6" width="14" height="12" rx="2"/></g></symbol><symbol id="t-activity" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></g></symbol><symbol id="t-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></g></symbol><symbol id="t-dots" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="1.3"/><circle cx="12" cy="5" r="1.3"/><circle cx="19" cy="8" r="1.3"/><circle cx="8" cy="13" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="6" cy="19" r="1.3"/><circle cx="13" cy="19" r="1.3"/><circle cx="19" cy="17" r="1.3"/></g></symbol><symbol id="t-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7-3-2-3 2-3-2-3 2-3-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol><symbol id="t-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="10" rx="3"/><path d="M8 13h.01M16 13h.01M10 18l2-3 2 3"/></g></symbol><symbol id="t-hat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6M14 6a6 6 0 0 1 6 6v3"/></g></symbol><symbol id="t-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/></g></symbol>
+</svg>
+
+<a class="sr" href="#main">Skip to content</a>
+<div id="curs" aria-hidden="true"></div>
+<div class="mcta" id="mcta" aria-hidden="true"><div><b>Jan 16–17 · Baton Rouge</b><span>In-person AI hackathon</span></div><a class="btn btn-p btn-sm" href="#register" tabindex="-1">Register<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+<button class="skip" id="skip" type="button"><svg aria-hidden="true"><use href="#i-skip"/></svg>Skip build</button>
+
+<style>
+.bar{position:sticky;top:0;z-index:50;background:rgba(14,19,32,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.brand img{height:20px;width:auto}
+.nav{display:flex;gap:2px}
+.nav a{font:600 14.5px/1 var(--fb);color:var(--tx3);padding:10px 12px;border-radius:var(--r-sm);transition:color var(--fast) var(--ease),background var(--fast) var(--ease)}
+.nav a:hover{color:#fff;background:var(--card)}
+.nav a.on{color:var(--pt);background:var(--ptint)}
+.bar .right{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.bar .note{white-space:nowrap;font:500 11.5px/1 var(--fm);color:var(--tx3);letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:1180px){.bar .note{display:none}}
+@media(max-width:980px){.nav,.bar .note{display:none}.bar .wrap{grid-template-columns:1fr auto}}
+@media(max-width:400px){.brand img{height:16px}}
+.menu{display:none;width:44px;height:44px;border-radius:var(--r-md);border:1px solid var(--line2);background:var(--card);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu span{display:block;width:16px;height:1.5px;background:var(--tx);transition:transform var(--base) var(--ease)}
+.menu[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}.menu[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.mnav{border-top:1px solid var(--line);padding:8px var(--gut) 18px;display:grid;max-height:calc(100vh - 64px);overflow:auto}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font:500 20px/1 var(--fh);color:var(--tx)}
+.mnav a:last-child{border-bottom:0;color:var(--pt)}
+@media(max-width:980px){.menu{display:inline-flex}}
+@media(min-width:981px){.mnav{display:none!important}}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ConForge AI, back to top"><img src="/hackathon/assets/logo-wordmark-white.png" alt="ConForge AI" width="164" height="20"></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#how">How it works</a><a href="#challenge">Challenge</a><a href="#tracks">Tracks</a><a href="#weekend">Weekend</a><a href="#prizes">Prizes</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="right"><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button><a class="btn btn-p btn-sm" href="#register">Register<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <a href="#how">How it works</a><a href="#challenge">Challenge</a><a href="#tracks">Tracks</a><a href="#weekend">Weekend</a><a href="#prizes">Prizes</a><a href="#faq">FAQ</a><a href="#register">Register</a>
+  </nav>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<style>
+.hero{padding:clamp(48px,7vw,88px) 0 0}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:var(--pill);padding:6px 14px;color:var(--tx3)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--at);box-shadow:0 0 0 0 rgba(127,199,181,.5);animation:pulse 2.2s var(--ease) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(127,199,181,0)}100%{box-shadow:0 0 0 0 rgba(127,199,181,0)}}
+.pill .sep{width:1px;height:12px;background:var(--line2)}
+.pill .pg{white-space:nowrap}
+@media(max-width:560px){.pill .s3{display:none}.pill{font-size:11px;gap:8px;padding:6px 12px}}
+.hero h1{font-size:clamp(42px,7vw,80px);line-height:1.02;letter-spacing:-.04em;margin:26px 0 24px;max-width:15ch}
+.hero h1{max-width:13ch}
+.hsub{font:500 clamp(22px,2.6vw,30px)/1.25 var(--fh);letter-spacing:-.02em;color:var(--tx2);margin:-8px 0 22px;max-width:30ch}
+.hero .lede{margin-bottom:32px;max-width:60ch;color:var(--tx2)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:clamp(32px,4vw,56px);align-items:end}
+.evt{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-2xl);padding:22px;display:grid;gap:14px}
+.evt .eh{display:flex;justify-content:space-between;color:var(--tx3)}
+.evt .st{display:inline-flex;align-items:center;gap:6px;color:var(--at)}.evt .st i{width:6px;height:6px;border-radius:50%;background:var(--at)}
+.evt .ed{font:500 clamp(40px,4.4vw,54px)/1 var(--fh);letter-spacing:-.04em;color:#fff;margin-top:4px}
+.evt .ey{color:var(--tx3);font-size:15px;margin-top:-6px}
+.evt .er{border-top:1px solid var(--line)}
+.evt .er>div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.evt .er dt{color:var(--tx3);padding-top:3px;font-size:11px}
+.evt .er dd{font-size:14.5px;color:var(--tx2);line-height:1.45}
+.cdn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cdn>div{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 4px 8px;text-align:center}
+.cdn b{display:block;font:500 26px/1 var(--fh);color:#fff;letter-spacing:-.02em}
+.cdn span{display:block;color:var(--tx3);font-size:10px;margin-top:6px}
+.cdn p{grid-column:1/-1;text-align:center;font:500 18px/1.3 var(--fh);color:var(--pt)}
+.evt .btn{width:100%;justify-content:space-between}
+@media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr);align-items:start}.evt{max-width:560px}}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--card);overflow:hidden}
+.facts4>div{padding:18px 20px;border-left:1px solid var(--line)}
+.facts4>div:first-child{border-left:0}
+.facts4 dt{color:var(--pt);margin-bottom:8px}
+.facts4 dd b{display:block;font:500 20px/1.2 var(--fh);letter-spacing:-.01em;color:var(--tx)}
+.facts4 dd span{display:block;font-size:14px;color:var(--tx3);margin-top:4px;line-height:1.45}
+@media(max-width:860px){.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}.facts4>div:nth-child(3){border-left:0}.facts4>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:420px){.facts4{grid-template-columns:minmax(0,1fr)}.facts4>div{border-left:0;border-top:1px solid var(--line)}.facts4>div:first-child{border-top:0}}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+/* workflow stage */
+.stage{position:relative;margin-top:clamp(40px,5vw,64px);border:1px dashed var(--line2);border-radius:var(--r-2xl);background:var(--bg);overflow:hidden}
+.stage .ex{position:absolute;left:18px;top:14px;color:var(--tx3)}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:56px 28px 40px}
+.flow svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path{fill:none;stroke:var(--line2);stroke-width:1.5}
+.wires path.live{stroke:var(--pt);stroke-dasharray:6 6;animation:dash .8s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.col{display:grid;gap:14px;position:relative;z-index:1}
+.node{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.node .ni{flex:none;width:30px;height:30px;border-radius:8px;background:var(--card2);display:grid;place-items:center;color:var(--tx2)}
+.node .ni svg{width:16px;height:16px}
+.node b{display:block;font:700 14.5px/1.25 var(--fb);color:var(--tx)}
+.node small{display:block;font:500 10.5px/1.3 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node.act{border-color:var(--p400);background:var(--ptint)}
+.node.act .ni{background:var(--p500);color:#fff}
+.agent{position:relative;z-index:1;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-xl);padding:18px}
+.agent .ah{display:flex;align-items:center;gap:10px}
+.agent .logo{width:32px;height:32px;border-radius:8px;background:var(--p500);display:grid;place-items:center}
+.agent .logo img{width:20px;height:20px}
+.agent .ah b{font:700 15.5px/1.2 var(--fb)}
+.agent .st{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--fm);letter-spacing:.06em;color:var(--at)}
+.agent .st i{width:6px;height:6px;border-radius:50%;background:var(--at)}
+.agent .task{margin:16px 0 12px;font:500 13px/1.45 var(--fm);color:var(--tx2);min-height:38px}
+.agent .task::before{content:"→ ";color:var(--pt)}
+.agent .task .caret{display:inline-block;width:7px;height:14px;background:var(--pt);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.agent .prog{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.agent .prog i{display:block;height:100%;width:0;background:var(--pt);transition:width .25s linear}
+.agent .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.agent .tags span{font:500 10px/1 var(--fm);letter-spacing:.06em;color:var(--tx3);border:1px solid var(--line2);border-radius:5px;padding:5px 7px;transition:all .3s var(--ease)}
+.agent .tags span.on{color:#fff;border-color:var(--p400);background:var(--ptint)}
+.ticker{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 22px;font:500 11px/1.4 var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--tx3)}
+.ticker .log{display:flex;align-items:center;gap:8px;min-width:0}
+.ticker .log i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--at)}
+.ticker .log span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker .kv{display:flex;gap:22px;flex-wrap:wrap}
+.ticker .kv b{color:var(--tx);font-weight:500;margin-left:6px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr);gap:14px;padding:72px 16px 24px}.flow svg.wires{display:none}.col{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.node{flex-direction:column;align-items:flex-start;gap:8px;padding:10px}.node small{white-space:normal}}
+@media(max-width:520px){.col{grid-template-columns:minmax(0,1fr)}.node{flex-direction:row;align-items:center}.ticker .kv{gap:14px}}
+/* strip */
+.strip{border-top:1px solid var(--line);margin-top:clamp(56px,7vw,88px)}
+.strip .wrap{display:flex;align-items:center;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.strip .pres{display:flex;align-items:center;gap:10px 14px;flex:0 1 auto;flex-wrap:wrap}
+.strip .five{font:900 17px/1 var(--fb);letter-spacing:-.01em;color:#fff}
+.strip .five:hover{color:var(--pt)}
+.strip .x{color:var(--line2)}
+.mq{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);min-width:240px}
+.mq ul{display:flex;width:max-content;list-style:none;animation:mq 46s linear infinite}
+.mq li{display:flex;align-items:center;gap:22px;padding-right:22px;font:600 15px/1 var(--fh);color:var(--tx3);white-space:nowrap}
+.mq li::after{content:"";width:5px;height:5px;background:var(--pt);opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<section class="hero" aria-labelledby="h-hero" data-build data-cursors="Agent 01,Design,Writer,Ops">
+  <div class="wrap">
+    <div class="hgrid">
+    <div class="hcopy">
+    <span class="pill mono" data-b="draw" data-lane="1"><span class="dot" aria-hidden="true"></span><span class="pg">Registration open</span><span class="sep" aria-hidden="true"></span><span class="pg">In-person AI hackathon</span><span class="sep s3" aria-hidden="true"></span><span class="pg s3">Baton Rouge, LA</span></span>
+    <h1 id="h-hero" data-b="type" data-lane="0">The Louisiana <b>Construction Hackathon.</b></h1>
+    <p class="hsub" data-b="type" data-lane="0" data-speed="20">Two days to build what construction needs next.</p>
+    <p class="lede" data-b="type" data-lane="2" data-speed="4">A two-day, in-person hackathon in Baton Rouge, Louisiana on January 16–17, 2027. Up to 60 builders form teams of up to 4, pick a real construction problem, build a working AI demo over the weekend and present it to a panel of AEC and startup judges. Mentors, anonymized data and devices are provided. Three cash prizes, $3,500 in total.</p>
+    <div class="cta" data-b="draw" data-lane="3">
+      <a class="btn btn-p" href="#register">Register your spot<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="btn btn-g" href="#tracks">Explore the tracks<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </div>
+
+    </div>
+    <aside class="evt" data-b="draw" data-lane="3" aria-label="Event details">
+      <div class="eh"><span class="mono">Event pass</span><span class="mono st"><i aria-hidden="true"></i>Open</span></div>
+      <div class="ed num">Jan 16–17</div>
+      <div class="ey">2027 · Saturday and Sunday</div>
+      <dl class="er">
+        <div><dt class="mono">Where</dt><dd>4750 Sherwood Common Blvd., Baton Rouge, LA</dd></div>
+        <div><dt class="mono">Hours</dt><dd>8:00 AM to 5:00 PM CT, both days</dd></div>
+        <div><dt class="mono">Who</dt><dd>Ages 18 and up · teams of 1 to 4 · up to 60 builders</dd></div>
+        <div><dt class="mono">Prizes</dt><dd>$3,500 in cash · $2,000 · $1,000 · $500</dd></div>
+      </dl>
+      <div class="cdn" id="count" role="timer" aria-label="Time until doors open">
+        <div><b class="num" id="cd-d">--</b><span class="mono">Days</span></div>
+        <div><b class="num" id="cd-h">--</b><span class="mono">Hrs</span></div>
+        <div><b class="num" id="cd-m">--</b><span class="mono">Min</span></div>
+        <div><b class="num" id="cd-s">--</b><span class="mono">Sec</span></div>
+      </div>
+      <a class="btn btn-p" href="#register">Register your spot<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </aside>
+    </div>
+
+    <div class="stage" data-b="draw" data-lane="1" aria-label="Example of what a team might build: data kits feed a team's agent, which produces jobsite outputs">
+      <span class="ex mono">What a team could build over the weekend · example</span>
+      <div class="flow" id="flow">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div class="col" id="ins">
+          <div class="node" data-i="0"><span class="ni"><svg><use href="#t-cam"/></svg></span><div><b>Site camera feed</b><small>Data kit · Level 3</small></div></div>
+          <div class="node" data-i="1"><span class="ni"><svg><use href="#t-gauge"/></svg></span><div><b>Telematics log</b><small>Data kit · 14 machines</small></div></div>
+          <div class="node" data-i="2"><span class="ni"><svg><use href="#t-plan"/></svg></span><div><b>Plan set PDF</b><small>Data kit · Rev C</small></div></div>
+        </div>
+        <div class="agent" id="agent">
+          <div class="ah"><span class="logo"><img src="/hackathon/assets/icon-arrow-white.png" alt=""></span><b>Your team's agent</b><span class="st"><i></i><span id="ast">RUNNING</span></span></div>
+          <div class="task" id="task"><span id="tasktx"></span><span class="caret"></span></div>
+          <div class="prog"><i id="prog"></i></div>
+          <div class="tags" id="atags"><span>Vision</span><span>Telematics</span><span>Documents</span><span>Approval step</span></div>
+        </div>
+        <div class="col" id="outs">
+          <div class="node" data-o="0"><span class="ni"><svg><use href="#t-alert"/></svg></span><div><b>Hazard alert</b><small>Superintendent · now</small></div></div>
+          <div class="node" data-o="1"><span class="ni"><svg><use href="#t-report"/></svg></span><div><b>Daily report</b><small>Project record · 5:00 PM</small></div></div>
+          <div class="node" data-o="2"><span class="ni"><svg><use href="#t-rfi"/></svg></span><div><b>RFI draft</b><small>For review · Rev C</small></div></div>
+        </div>
+      </div>
+      <div class="ticker">
+        <div class="log"><i aria-hidden="true"></i><span id="logl">Waiting for kickoff · Saturday 9:00 AM CT</span></div>
+        <div class="kv"><span>Teams<b>Up to 15</b></span><span>Builders<b>60</b></span><span>Prizes<b>$3,500</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="wrap">
+      <div class="pres"><span class="label">Presented by</span><a class="five" href="https://www.fsgrp.com/" rel="noopener">Five-S Group</a><span class="x" aria-hidden="true">/</span><span class="label">Organized by ConForge AI</span></div>
+      <div class="mq" aria-hidden="true"><ul><li>Eyes on Site</li><li>Machines That Talk</li><li>Drawings to Intelligence</li><li>Project Agents</li><li>Digital Twins</li><li>BIM Intelligence</li><li>Procurement and Supply Chain</li><li>Smart Glasses, AR and VR</li><li>Open Challenge</li><li>Eyes on Site</li><li>Machines That Talk</li><li>Drawings to Intelligence</li><li>Project Agents</li><li>Digital Twins</li><li>BIM Intelligence</li><li>Procurement and Supply Chain</li><li>Smart Glasses, AR and VR</li><li>Open Challenge</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how" data-build data-cursors="Ops,Research">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow" data-b="type"><span class="ix">[01]</span><span class="et">How it works</span><span class="rule"><i></i></span></div>
+        <h2 id="h-how" data-b="type">One weekend. <b>Idea to working demo.</b></h2>
+      </div>
+      <p class="lede" data-b="type" data-lane="1" data-speed="4">A hackathon is a short, intense build. You arrive Saturday morning with a laptop, leave Sunday afternoon with a working project you own. No construction background needed: we bring the problems, the data and the people who know the work.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step" data-b="draw"><div class="sh mono"><span>01</span><span>Now</span></div><h3>Register</h3><p>Sign up on your own or as a team of up to 4. Up to 15 teams take part, and registration closes when the room is full.</p></div>
+      <div class="step" data-b="draw" data-lane="1"><div class="sh mono"><span>02</span><span>Sat 8:00 AM</span></div><h3>Kick off</h3><p>Check in, breakfast, track briefs and rules at 9:00. Solo sign-ups are matched into teams at 9:45.</p></div>
+      <div class="step" data-b="draw"><div class="sh mono"><span>03</span><span>Sat 10:15 AM</span></div><h3>Build</h3><p>Pick one of nine tracks. Data kits open, mentors are on hand both days, and you go home at night.</p></div>
+      <div class="step" data-b="draw" data-lane="1"><div class="sh mono"><span>04</span><span>Sun 1:00 PM</span></div><h3>Demo and win</h3><p>Submit by 12:30 PM, present for about 5 minutes, and the panel awards $2,000, $1,000 and $500.</p></div>
+    </div>
+    <div class="howcta" data-b="draw"><a class="btn btn-p" href="#register">Register your spot<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a><span class="mono">Ages 18+ · Teams of 1 to 4 · Bring a laptop</span></div>
+  </div>
+</section>
+
+<style>
+.ch-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start}
+.ch-grid h2{margin-bottom:20px}
+.ch-list{list-style:none;margin-top:34px;border-top:1px solid var(--n300)}
+.ch-list li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--n300)}
+.ch-list li::before{content:"";width:7px;height:7px;background:var(--p500);margin-top:9px}
+.ch-list b{display:block;font:700 16.5px/1.4 var(--fb);color:var(--ink)}
+.ch-list .s{display:block;font-size:15.5px;color:var(--n500);line-height:1.55;margin-top:2px}
+.calc{background:var(--bg);color:var(--tx);border-radius:var(--r-2xl);padding:26px 26px 22px;position:sticky;top:96px}
+.calc .ct{display:flex;align-items:center;gap:10px;color:var(--tx3);margin-bottom:22px}
+.calc .ct::before{content:"";width:6px;height:6px;background:var(--pt)}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:10px}
+.calc .row output{font:500 15px/1 var(--fh);color:var(--tx)}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--pt) var(--v,33%),var(--line2) var(--v,33%));margin:6px 0 24px;cursor:pointer}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:6px;background:var(--p500);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--p300)}
+.calc input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:6px;background:var(--p500);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--p300)}
+.calc .seg{display:flex;gap:6px;margin:6px 0 24px;flex-wrap:wrap}
+.calc .seg button{flex:1;min-height:40px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);color:var(--tx2);font:700 14px/1 var(--fb);cursor:pointer;transition:all var(--fast) var(--ease)}
+.calc .seg button[aria-pressed="true"]{background:var(--p500);border-color:var(--p500);color:#fff}
+.calc .out{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.calc .out .k{color:var(--tx3);margin-bottom:8px;font-size:11px}
+.calc .out .v{font:500 clamp(34px,4vw,44px)/1 var(--fh);letter-spacing:-.03em}
+.calc .out .v.p{color:var(--pt)}
+.calc .fine{font-size:13.5px;color:var(--tx3);margin-top:14px;line-height:1.5}
+.calc .btn{width:100%;justify-content:space-between;margin-top:18px}
+@media(max-width:900px){.ch-grid{grid-template-columns:minmax(0,1fr);gap:36px}.calc{position:static}}
+</style>
+<section class="band light" id="challenge" aria-labelledby="h-ch" data-build data-cursors="Dev,Writer">
+  <div class="wrap ch-grid">
+    <div>
+      <div class="eyebrow" data-b="type"><span class="ix">[02]</span><span class="et">The challenge</span><span class="rule"><i></i></span></div>
+      <h2 id="h-ch" data-b="type">Pick a real problem. <b>Ship a working answer.</b></h2>
+      <p class="lede" data-b="type" data-speed="4">Cameras that spot hazards before they become incidents. Machines that report their own health. Drawings that become 3D models. Agents that run the paperwork. You pick the problem. We bring the data and the people who know the work.</p>
+      <ul class="ch-list">
+        <li data-b="type" data-lane="1" data-speed="6"><div><b>Top-tier mentors</b><span class="s">Technology experts and construction professionals on hand both days, with office hours built into the schedule.</span></div></li>
+        <li data-b="type" data-lane="1" data-speed="6"><div><b>Anonymized real data</b><span class="s">Datasets, APIs and construction tools ready for each track, so you build after kickoff instead of cleaning files.</span></div></li>
+        <li data-b="type" data-lane="1" data-speed="6"><div><b>Devices supplied</b><span class="s">ConForge supplies the smart glasses, AR and VR devices for the track that needs them.</span></div></li>
+        <li data-b="type" data-lane="1" data-speed="6"><div><b>Judged by AEC and startup professionals</b><span class="s">Every team demos a working build live. Judges, speakers and mentors are announced soon.</span></div></li>
+        <li data-b="type" data-lane="1" data-speed="6"><div><b>Job opportunities</b><span class="s">Every participant who opts in gets job opportunities with ConForge, including an interview fast-track.</span></div></li>
+        <li data-b="type" data-lane="1" data-speed="6"><div><b>You keep what you build</b><span class="s">Your code, your idea. Participants own what they make over the weekend.</span></div></li>
+      </ul>
+    </div>
+    <aside class="calc" data-b="draw" aria-label="Your weekend in numbers">
+      <div class="ct mono">Your weekend, in numbers</div>
+      <div class="row"><span>Team size</span><output id="o-team">2 people</output></div>
+      <input type="range" id="r-team" min="1" max="4" step="1" value="2" aria-label="Team size">
+      <div class="row"><span>If you place</span></div>
+      <div class="seg" id="placeseg" role="group" aria-label="Placing">
+        <button type="button" data-v="2000" aria-pressed="true">1st</button><button type="button" data-v="1000" aria-pressed="false">2nd</button><button type="button" data-v="500" aria-pressed="false">3rd</button>
+      </div>
+      <div class="out">
+        <div><div class="k mono">Build hours / team</div><div class="v num" id="o-hours">20–22</div></div>
+        <div><div class="k mono">Prize / person</div><div class="v p num" id="o-prize">$1,000</div></div>
+      </div>
+      <p class="fine" id="o-note">About 10 to 11 hours of build time per person across the two days. Prize split evenly is an illustration; teams decide their own split.</p>
+      <a class="btn btn-p" href="#register">Register your spot<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </aside>
+  </div>
+</section>
+
+<style>
+.rows{border-top:1px solid var(--line)}
+.trow{border-bottom:1px solid var(--line)}
+.trow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px 48px minmax(0,1fr) minmax(0,1.35fr) 24px;gap:20px;align-items:center;padding:22px 4px;transition:background var(--fast) var(--ease)}
+.trow summary::-webkit-details-marker{display:none}
+.trow summary:hover{background:rgba(255,255,255,.02)}
+.trow .no{font:500 12px/1 var(--fm);color:var(--pt)}
+.trow .ic{width:44px;height:44px;border-radius:var(--r-lg);border:1px solid var(--line2);background:var(--card);display:grid;place-items:center;color:var(--tx2);transition:all var(--base) var(--ease)}
+.trow .ic svg{width:20px;height:20px}
+.trow summary:hover .ic,.trow[open] .ic{background:var(--p500);border-color:var(--p500);color:#fff}
+.trow h3{font-size:clamp(21px,2.2vw,26px);font-weight:500;letter-spacing:-.02em}
+.trow .d{color:var(--tx2);font-size:16px;line-height:1.5}
+.trow .tg{display:block;margin-top:8px;color:var(--tx3);font-size:11px}
+.trow .pm{width:22px;height:22px;color:var(--pt)}
+.trow[open] .pm .v{display:none}
+.tmore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:4px 4px 28px calc(40px + 48px + 40px)}
+.tmore h4{font:800 12px/1.4 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:12px}
+.tmore ul{list-style:none;display:grid;gap:9px}
+.tmore li{display:flex;gap:12px;color:var(--tx2);font-size:16px;line-height:1.5}
+.tmore li::before{content:"";flex:none;width:14px;height:1.5px;background:var(--pt);margin-top:12px}
+.kit{border:1px dashed var(--line2);border-radius:var(--r-md);padding:14px 16px;color:var(--tx2);font-size:15.5px;line-height:1.55}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.notes .card{padding:22px 24px;color:var(--tx2);font-size:15.5px}
+.notes b{color:var(--tx)}
+@media(max-width:900px){.trow summary{grid-template-columns:44px minmax(0,1fr) 22px;gap:14px;padding:18px 0}.trow .no{display:none}.trow .d{grid-column:2/3}.trow .pm{grid-row:1;grid-column:3}.tmore{grid-template-columns:minmax(0,1fr);padding:0 0 24px 58px}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tmore{padding-left:0}}
+</style>
+<section class="band" id="tracks" aria-labelledby="h-tracks" data-build data-cursors="Design,QA">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow" data-b="type"><span class="ix">[03]</span><span class="et">Tracks and themes</span><span class="rule"><i></i></span></div>
+        <h2 id="h-tracks" data-b="type">Eight themes. <b>One open lane.</b></h2>
+      </div>
+      <p class="lede" data-b="type" data-lane="1" data-speed="4">Each track pairs one part of a construction project with one emerging technology. Pick a brief, adapt it, or bring a problem of your own. Open a track to see its briefs and data kit.</p>
+    </div>
+    <div class="rows"><details class="trow" data-b="draw" data-q="1" data-lane="0"><summary><span class="no">01</span><span class="ic"><svg aria-hidden="true"><use href="#t-cam"/></svg></span><h3>Eyes on Site</h3><span class="d">Cameras as jobsite sensors. Detect missing PPE and unsafe acts from site video.<span class="tg mono">Object detection · Segmentation · Vision-language models · Edge inference</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Detect missing PPE and unsafe acts from site video</li><li>Count crews and track attendance</li><li>Compare drone or site photos over time to estimate progress</li><li>Raise hazard-zone alerts before an incident</li></ul></div><div><h4>Data kit</h4><p class="kit">Labeled jobsite images and short video clips, anonymized, with faces blurred.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="1"><summary><span class="no">02</span><span class="ic"><svg aria-hidden="true"><use href="#t-gauge"/></svg></span><h3>Machines That Talk</h3><span class="d">Telematics intelligence. Measure equipment utilization and idle time.<span class="tg mono">Time-series models · Anomaly detection · Fleet dashboards</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Measure equipment utilization and idle time</li><li>Calculate fuel and cost per task</li><li>Predict anomalies and breakdowns</li><li>Analyze geofences and haul cycles</li></ul></div><div><h4>Data kit</h4><p class="kit">Anonymized telematics logs with equipment type, location, engine hours, idle and fuel fields.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="0"><summary><span class="no">03</span><span class="ic"><svg aria-hidden="true"><use href="#t-plan"/></svg></span><h3>Drawings to Intelligence</h3><span class="d">Plans become data. Take off quantities from drawings.<span class="tg mono">Document AI and OCR · 2D-to-3D reconstruction · BIM and IFC · Point clouds</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Take off quantities from drawings</li><li>Compare drawing revisions and flag what changed</li><li>Turn a 2D plan into a 3D model</li><li>Estimate earthwork and site development</li></ul></div><div><h4>Data kit</h4><p class="kit">Sample plan sets in PDF and a survey or topo file.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="1"><summary><span class="no">04</span><span class="ic"><svg aria-hidden="true"><use href="#t-bot"/></svg></span><h3>Project Agents</h3><span class="d">AI that executes the project. Draft RFIs, daily reports and submittal logs.<span class="tg mono">LLM agents with tool use · Retrieval over project documents · Human approval steps</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Draft RFIs, daily reports and submittal logs</li><li>Watch the schedule and flag risk early</li><li>Assist with cost and change orders</li><li>Answer a superintendent’s question from the project record</li></ul></div><div><h4>Data kit</h4><p class="kit">A realistic project: specs, RFIs, schedule and meeting notes, anonymized.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="0"><summary><span class="no">05</span><span class="ic"><svg aria-hidden="true"><use href="#t-cube"/></svg></span><h3>Digital Twins</h3><span class="d">Living models of the site. Compare as-built against as-planned.<span class="tg mono">Reality capture · Point clouds · 3D web viewers · Sensor data streams</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Compare as-built against as-planned</li><li>Keep a site model current from photos and sensor feeds</li><li>Show site status on a 3D model dashboard</li></ul></div><div><h4>Data kit</h4><p class="kit">A sample 3D model or point cloud, plus a sample schedule or sensor feed.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="1"><summary><span class="no">06</span><span class="ic"><svg aria-hidden="true"><use href="#t-layers"/></svg></span><h3>BIM Intelligence</h3><span class="d">Building models that answer questions. Ask a BIM model questions in plain language.<span class="tg mono">IFC and BIM libraries · Graph or vector search · LLMs over model data</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Ask a BIM model questions in plain language</li><li>Run clash and constructability checks</li><li>Link model elements to the schedule (4D)</li><li>Clean up IFC data</li></ul></div><div><h4>Data kit</h4><p class="kit">A sample IFC model with element properties.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="0"><summary><span class="no">07</span><span class="ic"><svg aria-hidden="true"><use href="#t-pkg"/></svg></span><h3>Procurement and Supply Chain</h3><span class="d">The right material at the right time. Compare supplier quotes.<span class="tg mono">Document extraction · Forecasting · Optimization · LLM agents</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Compare supplier quotes</li><li>Turn takeoffs into purchase orders</li><li>Flag lead-time and price risk</li><li>Track deliveries against need dates</li></ul></div><div><h4>Data kit</h4><p class="kit">Sample quotes, purchase orders and price history, anonymized or synthetic.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="1"><summary><span class="no">08</span><span class="ic"><svg aria-hidden="true"><use href="#t-glass"/></svg></span><h3>Smart Glasses, AR and VR</h3><span class="d">Hands-free and immersive field tools. Voice-driven field reports on smart glasses.<span class="tg mono">WebXR · Unity or Unreal · Voice and vision-language models</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Voice-driven field reports on smart glasses</li><li>Overlay a model on the site in AR</li><li>Train crews on safety or equipment in VR</li><li>Connect a field worker to a remote expert</li></ul></div><div><h4>Data kit</h4><p class="kit">A sample 3D model and a walkthrough video. ConForge supplies the devices.</p></div></div></details><details class="trow" data-b="draw" data-q="1" data-lane="0"><summary><span class="no">09</span><span class="ic"><svg aria-hidden="true"><use href="#t-open"/></svg></span><h3>Open Challenge</h3><span class="d">Bring your own problem. Any practical construction problem, with a real user in mind.<span class="tg mono">Any stack</span></span><svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="tmore"><div><h4>You could build</h4><ul><li>Any practical construction problem, with a real user in mind</li></ul></div><div><h4>Data kit</h4><p class="kit">Your own data or public data.</p></div></div></details></div>
+    <div class="notes">
+      <p class="card" data-b="draw" data-lane="1"><b>Stretch challenge.</b> Combine camera and telematics data. For example, flag a person near a moving machine, or match idle equipment to what the camera shows.</p>
+      <p class="card" data-b="draw" data-lane="1"><b>Final tracks are confirmed January 8.</b> A track opens when its data kit is ready. Teams can also bring their own problem under the open challenge.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:40px}
+.howcta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.howcta .mono{color:var(--tx3)}
+.step{position:relative;padding-top:22px}
+.step::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--line2)}
+.step::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;top:-.5px;background:var(--pt);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.steps.lit .step::after{transform:scaleX(1)}
+.steps.lit .step:nth-child(2)::after{transition-delay:1.1s}.steps.lit .step:nth-child(3)::after{transition-delay:2.2s}.steps.lit .step:nth-child(4)::after{transition-delay:3.3s}
+.step .sh{display:flex;justify-content:space-between;color:var(--tx3);margin-bottom:22px}
+.step .sh span:first-child{color:var(--pt)}
+.step h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:10px}
+.step p{color:var(--tx2);font-size:15.5px;line-height:1.55}
+.stack{display:grid;gap:24px}
+.day{position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-2xl);padding:30px 32px;transform-origin:top center;transition:transform .1s linear}
+.day:nth-child(2){top:112px}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.day h3{font-size:clamp(30px,3.4vw,40px);font-weight:500;letter-spacing:-.03em}
+.day .dh span{color:var(--tx3)}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .t{font:500 13px/1.4 var(--fm);color:var(--tx3);white-space:nowrap}
+.tl .w{color:var(--tx2);font-size:16.5px}
+.tl .k{font:500 10px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--tx3)}
+.tl li.key .t{color:var(--pt)}.tl li.key .w{color:#fff;font-weight:700}.tl li.key .k{border-color:var(--p400);color:#fff;background:var(--ptint)}
+.rules3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.rules3 .card{padding:22px}
+.rules3 .mono{color:var(--pt);display:block;margin-bottom:14px}
+.rules3 h3{margin-bottom:8px}
+.rules3 p{color:var(--tx2);font-size:15.5px;line-height:1.55}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.rules3{grid-template-columns:minmax(0,1fr)}.day{position:static}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.day{padding:22px 18px}.tl li{grid-template-columns:72px minmax(0,1fr);gap:14px}.tl .k{display:none}}
+</style>
+<section class="band" id="weekend" aria-labelledby="h-wk" data-build data-cursors="Ops,Research">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow" data-b="type"><span class="ix">[04]</span><span class="et">The weekend</span><span class="rule"><i></i></span></div>
+        <h2 id="h-wk" data-b="type">Two days. <b>Home at night.</b></h2>
+      </div>
+      <p class="lede" data-b="type" data-lane="1" data-speed="4">Doors open at 8:00 AM both days. About 10 to 11 hours of build time, with breakfast, lunch and drinks provided.</p>
+    </div>
+    <div class="stack" id="stack">
+      <div class="day" data-b="draw">
+        <div class="dh"><h3>Saturday</h3><span class="mono">January 16, 2027</span></div>
+        <ol class="tl">
+          <li class="key"><span class="t">8:00 AM</span><span class="w">On-site registration and breakfast</span><span class="k">Doors</span></li>
+          <li class="key"><span class="t">9:00 AM</span><span class="w">Kickoff: welcome, track briefs and rules</span><span class="k">Kickoff</span></li>
+          <li><span class="t">9:45 AM</span><span class="w">Team matching for solo sign-ups</span><span class="k">Teams</span></li>
+          <li class="key"><span class="t">10:15 AM</span><span class="w">Competition starts. Data kits released</span><span class="k">Build</span></li>
+          <li><span class="t">12:30 PM</span><span class="w">Lunch</span><span class="k">Food</span></li>
+          <li><span class="t">3:00 PM</span><span class="w">Mentor office hours and judge check-ins</span><span class="k">Mentors</span></li>
+          <li><span class="t">5:00 PM</span><span class="w">Day one closes</span><span class="k">Close</span></li>
+        </ol>
+      </div>
+      <div class="day" data-b="draw" data-lane="1">
+        <div class="dh"><h3>Sunday</h3><span class="mono">January 17, 2027</span></div>
+        <ol class="tl">
+          <li><span class="t">8:00 AM</span><span class="w">Doors open and breakfast</span><span class="k">Doors</span></li>
+          <li><span class="t">9:00 AM</span><span class="w">Build continues, mentors available</span><span class="k">Build</span></li>
+          <li class="key"><span class="t">12:30 PM</span><span class="w">Submissions close</span><span class="k">Deadline</span></li>
+          <li class="key"><span class="t">1:00 PM</span><span class="w">Presentations begin, about 5 minutes per team</span><span class="k">Demo</span></li>
+          <li class="key"><span class="t">4:00 PM</span><span class="w">Judges deliberate. Awards and close-out</span><span class="k">Awards</span></li>
+          <li><span class="t">5:00 PM</span><span class="w">Event ends</span><span class="k">Close</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="rules3">
+      <div class="card hov" data-b="draw"><span class="mono">Rule 01</span><h3>Submit a working demo</h3><p>A working build plus a short description, due Sunday at 12:30 PM.</p></div>
+      <div class="card hov" data-b="draw" data-lane="1"><span class="mono">Rule 02</span><h3>Start after kickoff</h3><p>Use any tools, including AI coding assistants. Disclose any pre-existing code.</p></div>
+      <div class="card hov" data-b="draw"><span class="mono">Rule 03</span><h3>Bring your laptop</h3><p>Wi-Fi and power at every seat. Free tiers or your own AI API accounts. ConForge does not provide credits.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile2{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 12px;text-align:center;transition:border-color var(--fast) var(--ease),transform var(--base) var(--ease)}
+.tile2:hover{border-color:#5B45B0;transform:translateY(-2px)}
+.tile2 svg{width:26px;height:26px;color:var(--tx)}
+.tile2 span{color:var(--tx3);font-size:11px;line-height:1.4}
+.tsub{display:flex;gap:10px;flex-wrap:wrap;color:var(--tx3);margin:-28px 0 34px}
+.tsub .t+.t::before{content:"·";margin-right:10px;color:var(--line2)}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="kit" aria-labelledby="h-kit" data-build data-cursors="Data,Dev">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow" data-b="type"><span class="ix">[05]</span><span class="et">On the table</span><span class="rule"><i></i></span></div>
+        <h2 id="h-kit" data-b="type">Build after kickoff, <b>not after cleanup.</b></h2>
+      </div>
+      <p class="lede" data-b="type" data-lane="1" data-speed="4">Each track ships with a data kit, anonymized and ready to use. The devices and the people come with it.</p>
+    </div>
+    <div class="tsub mono" data-b="type" data-speed="6"><span class="t">Anonymized data kits</span><span class="t">APIs and construction tools</span><span class="t">Devices supplied</span></div>
+    <div class="tiles"><div class="tile2" data-b="draw" data-q="1" data-lane="0"><svg aria-hidden="true"><use href="#t-cam"/></svg><span class="mono">Labeled jobsite images</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="1"><svg aria-hidden="true"><use href="#t-video"/></svg><span class="mono">Short video clips</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="0"><svg aria-hidden="true"><use href="#t-activity"/></svg><span class="mono">Telematics logs</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="1"><svg aria-hidden="true"><use href="#t-plan"/></svg><span class="mono">Plan sets in PDF</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="0"><svg aria-hidden="true"><use href="#t-map"/></svg><span class="mono">Survey or topo file</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="1"><svg aria-hidden="true"><use href="#t-cube"/></svg><span class="mono">IFC and 3D models</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="0"><svg aria-hidden="true"><use href="#t-dots"/></svg><span class="mono">Point clouds</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="1"><svg aria-hidden="true"><use href="#t-report"/></svg><span class="mono">Specs, RFIs and schedules</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="0"><svg aria-hidden="true"><use href="#t-receipt"/></svg><span class="mono">Quotes and purchase orders</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="1"><svg aria-hidden="true"><use href="#t-glass"/></svg><span class="mono">Smart glasses</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="0"><svg aria-hidden="true"><use href="#t-headset"/></svg><span class="mono">AR and VR devices</span></div><div class="tile2" data-b="draw" data-q="1" data-lane="1"><svg aria-hidden="true"><use href="#t-hat"/></svg><span class="mono">Mentors both days</span></div></div>
+  </div>
+</section>
+
+<style>
+.prz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.prz .card{padding:28px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.prz .rk{display:flex;justify-content:space-between;align-items:center;color:var(--tx3)}
+.prz .badge{font:500 10px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:5px;background:var(--p500);color:#fff}
+.prz .amt{font:500 clamp(48px,5.6vw,68px)/1 var(--fh);letter-spacing:-.045em;margin:26px 0 8px}
+.prz .sub{color:var(--tx2);margin-bottom:24px}
+.prz ul{list-style:none;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:20px;margin-top:auto}
+.prz li{display:flex;gap:10px;color:var(--tx2);font-size:15px;line-height:1.5}
+.prz li svg{flex:none;width:17px;height:17px;color:var(--pt);margin-top:3px}
+.prz .first{background:var(--p500);border-color:var(--p500)}
+.prz .first .rk,.prz .first .sub,.prz .first li{color:rgba(255,255,255,.86)}
+.prz .first .badge{background:#fff;color:var(--p500)}
+.prz .first li svg{color:#fff}
+.prz .first ul{border-color:rgba(255,255,255,.22)}
+.prz .first .mark{position:absolute;right:-40px;top:-30px;width:200px;opacity:.17;pointer-events:none}
+.judge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.judge .card{padding:26px}
+.judge h3{margin:10px 0 22px}
+.bars{display:grid;gap:18px}
+.brow .top{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15.5px;margin-bottom:8px}
+.brow .top span:last-child{font-family:var(--fh);color:var(--pt)}
+.trk{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:99px;background:var(--pt);width:calc(var(--w) * 3.333%);transform-origin:left;transition:transform 1.1s var(--ease) .3s}
+.js .bars:not(.lit) .trk i{transform:scaleX(0)}
+.judge .ticks{list-style:none;display:grid;gap:12px}
+.judge .ticks li{display:flex;gap:12px;color:var(--tx2)}
+.judge .ticks svg{flex:none;width:18px;height:18px;color:var(--at);margin-top:4px}
+@media(max-width:900px){.prz,.judge{grid-template-columns:minmax(0,1fr)}.prz .first{order:-1}}
+</style>
+<section class="band" id="prizes" aria-labelledby="h-pz" data-build data-cursors="Writer,QA">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow" data-b="type"><span class="ix">[06]</span><span class="et">Prizes and judging</span><span class="rule"><i></i></span></div>
+        <h2 id="h-pz" data-b="type">Three cash prizes. <b>One panel.</b></h2>
+      </div>
+      <p class="lede" data-b="type" data-lane="1" data-speed="4">A panel of AEC and startup professionals scores every demo on the same five criteria.</p>
+    </div>
+    <div class="prz">
+      <div class="card" data-b="draw" data-lane="1"><div class="rk mono"><span>2nd place</span></div><div class="amt num">$<span data-count="1000">1,000</span></div><p class="sub">Runner-up.</p>
+        <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Live demo to the full panel</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Scored on the same five criteria</li></ul></div>
+      <div class="card first" data-b="draw"><div class="rk mono"><span>1st place</span><span class="badge">Best overall</span></div><div class="amt num">$<span data-count="2000">2,000</span></div><p class="sub">Best overall project.</p>
+        <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Live demo to the full panel</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Scored on the same five criteria</li></ul>
+        <img class="mark" src="/hackathon/assets/icon-arrow-white.png" alt="" aria-hidden="true"></div>
+      <div class="card" data-b="draw" data-lane="1"><div class="rk mono"><span>3rd place</span></div><div class="amt num">$<span data-count="500">500</span></div><p class="sub">Third place.</p>
+        <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Live demo to the full panel</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Scored on the same five criteria</li></ul></div>
+    </div>
+    <div class="judge">
+      <div class="card" data-b="draw">
+        <div class="mono" style="color:var(--tx3)">Judging criteria</div>
+        <h3>How each demo is scored</h3>
+        <div class="bars" id="bars">
+          <div class="brow"><div class="top"><span>Fit to a real jobsite problem</span><span>30%</span></div><div class="trk"><i style="--w:30"></i></div></div>
+          <div class="brow"><div class="top"><span>Technical execution</span><span>25%</span></div><div class="trk"><i style="--w:25"></i></div></div>
+          <div class="brow"><div class="top"><span>Usefulness to people on site</span><span>20%</span></div><div class="trk"><i style="--w:20"></i></div></div>
+          <div class="brow"><div class="top"><span>Demo clarity</span><span>15%</span></div><div class="trk"><i style="--w:15"></i></div></div>
+          <div class="brow"><div class="top"><span>Originality</span><span>10%</span></div><div class="trk"><i style="--w:10"></i></div></div>
+        </div>
+      </div>
+      <div class="card" data-b="draw" data-lane="1">
+        <div class="mono" style="color:var(--tx3)">Beyond the prizes</div>
+        <h3>Every opt-in participant is in the room with ConForge.</h3>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Job opportunities with ConForge, including an interview fast-track.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Time with technology experts and construction professionals.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>A working project you own, ready to show.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.stats .card{padding:30px 28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.stats .big{font:500 clamp(54px,7vw,84px)/1 var(--fh);letter-spacing:-.045em}
+.stats .card:first-child .big{color:var(--pt)}
+.stats .mono{color:var(--tx3);margin-top:24px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who .card{padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.who .bd{align-self:flex-start;font:500 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:5px;background:var(--ptint);color:var(--pt);border:1px solid #3A2D6B}
+.who p{color:var(--tx2);font-size:15.5px;line-height:1.55}
+@media(max-width:900px){.who{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.stats,.who{grid-template-columns:minmax(0,1fr)}.stats .card{min-height:0}}
+</style>
+<section class="band" id="who" aria-labelledby="h-who" data-build data-cursors="Research,Design">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow" data-b="type"><span class="ix">[07]</span><span class="et">Who should come</span><span class="rule"><i></i></span></div>
+        <h2 id="h-who" data-b="type">If you build, <b>you belong here.</b></h2>
+      </div>
+      <p class="lede" data-b="type" data-lane="1" data-speed="4">You do not need a team, a construction background or years of experience. You need to be 18 or older and ready to build.</p>
+    </div>
+    <div class="stats">
+      <div class="card" data-b="draw"><div class="big num"><span data-count="2">2</span></div><div class="mono">Days of building, in person</div></div>
+      <div class="card" data-b="draw" data-lane="1"><div class="big num"><span data-count="9">9</span></div><div class="mono">Tracks: eight themes plus an open challenge</div></div>
+      <div class="card" data-b="draw"><div class="big num">$<span data-count="3500">3,500</span></div><div class="mono">In cash prizes for the top three projects</div></div>
+      <div class="card" data-b="draw" data-lane="1"><div class="big num"><span data-count="60">60</span></div><div class="mono">Builders at most, in up to 15 teams</div></div>
+    </div>
+    <div class="who">
+      <div class="card hov" data-b="draw"><span class="bd">Students</span><h3>Early-career builders</h3><p>Turn coursework into a project that matters on a real site.</p></div>
+      <div class="card hov" data-b="draw" data-lane="1"><span class="bd">Engineers</span><h3>Developers and data people</h3><p>Apply what you build every day to a field that is short on good tools.</p></div>
+      <div class="card hov" data-b="draw"><span class="bd">Experts</span><h3>Technology experts</h3><p>AI, computer vision, data, XR and software specialists. Bring depth, and meet the problems that need it.</p></div>
+      <div class="card hov" data-b="draw" data-lane="1"><span class="bd">Field</span><h3>Construction professionals</h3><p>You know where the work stalls. Bring that knowledge to a team that can build the fix.</p></div>
+      <div class="card hov" data-b="draw"><span class="bd">Beginners</span><h3>New to this</h3><p>Welcome. Mentors help you start, and solo sign-ups are matched into teams on Saturday morning.</p></div>
+      <div class="card hov" data-b="draw" data-lane="1"><span class="bd">Teams</span><h3>Solo, or up to 4</h3><p>Sign up with your team or on your own. Up to 15 teams take part.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faqg .side{position:sticky;top:96px}
+.faqg .side h2{margin-bottom:18px}
+.faqg .side .btn{margin-top:26px}
+.faq{border-top:1px solid var(--n300)}
+.faq details{border-bottom:1px solid var(--n300)}
+.faq summary{list-style:none;cursor:pointer;min-height:64px;padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font:500 19px/1.35 var(--fh);letter-spacing:-.01em;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:22px;height:22px;color:var(--p500);transition:transform var(--base) var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .a{padding:0 40px 22px 0;color:var(--n600);font-size:16px;max-width:64ch}
+@media(max-width:900px){.faqg{grid-template-columns:minmax(0,1fr);gap:28px}.faqg .side{position:static}}
+</style>
+<section class="band light" id="faq" aria-labelledby="h-faq" data-build data-cursors="Writer">
+  <div class="wrap faqg">
+    <div class="side">
+      <div class="eyebrow" data-b="type"><span class="ix">[08]</span><span class="et">Questions</span><span class="rule"><i></i></span></div>
+      <h2 id="h-faq" data-b="type">Before you <b>sign up.</b></h2>
+      <p class="lede" data-b="type" data-speed="4">Everything about eligibility, teams, tools and what you hand in.</p>
+      <a class="btn btn-p" href="#register" data-b="draw">Register your spot<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="faq" data-b="fade"><details><summary>Who can join?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">Anyone 18 or older: students, working professionals, technology experts and construction professionals. Beginners are welcome. ConForge and Five-S employees are not eligible to win.</div></details><details><summary>Do I need a team?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">No. Teams are 1 to 4 people. If you sign up on your own, you are matched into a team on Saturday morning.</div></details><details><summary>What can I use to build?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">Any tools, including AI coding assistants, open models, free cloud tiers and your own AI API accounts. ConForge does not provide credits. You start building after kickoff. Pre-existing code is allowed if you disclose it.</div></details><details><summary>What will I have to work with?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">Anonymized datasets, APIs and construction tools for each track, mentors on both days, and supplied devices for smart glasses, AR and VR. Bring your laptop.</div></details><details><summary>What do I have to submit?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">A working demo and a short description by 12:30 PM on Sunday. Each team presents for about 5 minutes, starting at 1:00 PM.</div></details><details><summary>Who owns what I build?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">You do. Participants keep what they build. The terms are reviewed by legal and published at registration.</div></details><details><summary>What about jobs?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">Every participant who opts in gets job opportunities with ConForge, including an interview fast-track.</div></details><details><summary>What is provided?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">Breakfast, lunch and drinks on both days, plus Wi-Fi and power at every seat.</div></details><details><summary>How many teams take part?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">Up to 15 teams. Registration closes when capacity is reached.</div></details><details><summary>What do I accept when I register?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a">The code of conduct, a liability waiver and a photo release.</div></details></div>
+  </div>
+</section>
+
+<style>
+.reg{padding:var(--sec) 0}
+.reg-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.reg h2{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.04em;margin-bottom:20px}
+.reg .facts{list-style:none;display:grid;gap:0;margin:30px 0 26px;border-top:1px solid var(--line)}
+.reg .facts li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--tx2)}
+.reg .facts .mono{color:var(--tx3);padding-top:3px}
+.reg .cal{display:inline-flex;align-items:center;gap:8px;font-weight:800;min-height:44px}
+.reg .cal svg{width:17px;height:17px}
+.form,.done{background:var(--card);border:1px solid var(--line);border-radius:var(--r-2xl);padding:30px 28px}
+.field{display:grid;gap:7px;margin-bottom:18px;border:0}
+.field label,.field .lab{font:800 12px/1.4 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.field .opt{font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx3)}
+.field input[type=text],.field input[type=email],.field select,.field textarea{width:100%;min-height:48px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--r-md);padding:11px 13px;font-size:16px;color:var(--tx);transition:border-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+.field input::placeholder,.field textarea::placeholder{color:var(--tx3)}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#4A5874}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--p400);box-shadow:0 0 0 3px rgba(172,148,234,.25)}
+.field [aria-invalid="true"]{border-color:var(--danger)}
+.field textarea{min-height:84px;resize:vertical}
+.field select{appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%239AA3B2' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.two.end{align-items:end}
+.err{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.two{grid-template-columns:minmax(0,1fr);gap:0}}
+.segf{display:flex;gap:8px;flex-wrap:wrap}
+.segf input{position:absolute;opacity:0;pointer-events:none}
+.segf label{font:700 14px/1.2 var(--fb);letter-spacing:0;text-transform:none;color:var(--tx2);background:var(--bg);border:1px solid var(--line2);border-radius:var(--pill);padding:9px 15px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;transition:all var(--fast) var(--ease)}
+.segf label:hover{border-color:var(--p300);color:#fff}
+.segf input:checked+label{background:var(--p500);border-color:var(--p500);color:#fff}
+.segf input:focus-visible+label{outline:2px solid var(--pt);outline-offset:3px}
+.check{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;color:var(--tx2);font-size:15.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--p500);flex:none}
+.err{color:var(--danger);font-size:13.5px;font-weight:700;line-height:20px;min-height:20px;margin-top:-1px}
+.field.has-err{margin-bottom:8px}
+.checks-err{margin:-4px 0 6px 32px}
+.summary-err{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.form .btn-p{width:100%;justify-content:space-between;margin-top:8px}
+.done{display:none}.done.show{display:block}
+.done h3{font-size:28px;letter-spacing:-.025em;margin:8px 0 10px}
+.done pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.7 var(--fm);background:var(--bg);border:1px dashed var(--line2);border-radius:var(--r-md);padding:16px;margin:16px 0;color:var(--tx2);max-height:260px;overflow:auto}
+.done .cta .btn{padding:10px 16px}
+.small{font-size:13.5px;color:var(--tx3);margin-top:12px}
+.form-status{font-size:15px;font-weight:600;color:var(--tx);margin-top:14px;min-height:22px}
+@media(max-width:960px){.reg-grid{grid-template-columns:minmax(0,1fr)}.form,.done{padding:24px 20px}}
+</style>
+<section class="reg" id="register" aria-labelledby="h-reg" data-build data-cursors="Agent 01,Ops">
+  <div class="wrap reg-grid">
+    <div>
+      <div class="eyebrow" data-b="type"><span class="ix">[09]</span><span class="et">Registration</span><span class="rule"><i></i></span></div>
+      <h2 id="h-reg" data-b="type">Save your seat <b>before the room fills.</b></h2>
+      <p class="lede" data-b="type" data-speed="4">Up to 15 teams, up to 60 builders. Register on your own or with your team. Check-in is on site Saturday at 8:00 AM.</p>
+      <ul class="facts" data-b="fade">
+        <li><span class="mono">When</span><span>January 16–17, 2027, 8:00 AM to 5:00 PM CT both days</span></li>
+        <li><span class="mono">Where</span><span>4750 Sherwood Common Blvd., Baton Rouge, LA</span></li>
+        <li><span class="mono">Provided</span><span>Breakfast, lunch and drinks</span></li>
+        <li><span class="mono">Eligibility</span><span>Ages 18 and up. ConForge and Five-S employees are not eligible to win</span></li>
+      </ul>
+      <a class="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Louisiana+Construction+Hackathon+by+ConForge&amp;dates=20270116T140000Z%2F20270117T230000Z&amp;location=4750+Sherwood+Common+Blvd.%2C+Baton+Rouge%2C+LA&amp;details=Presented+by+Five-S+Group.+Two+days+of+building+AI+for+construction." rel="noopener">Add to Google Calendar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div data-b="draw" data-lane="1">
+      <form class="form" id="form" novalidate aria-labelledby="h-reg">
+        <input type="text" name="hp_k7" id="hp_k7" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="summary-err" id="sumerr" role="alert" tabindex="-1"><b>Please fix these fields:</b><ul id="sumlist"></ul></div>
+        <div class="two">
+          <div class="field has-err"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required aria-describedby="e-name"><div class="err" id="e-name"></div></div>
+          <div class="field has-err"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="e-email"><div class="err" id="e-email"></div></div>
+        </div>
+        <div class="two end">
+          <div class="field"><label for="org">Organization or school <span class="opt">(optional)</span></label><input type="text" id="org" name="org" autocomplete="organization"></div>
+          <div class="field"><label for="role">Your role</label>
+            <select id="role" name="role"><option>Student</option><option>Developer or data scientist</option><option>Technology expert</option><option>Construction professional</option><option>Other</option></select>
+          </div>
+        </div>
+        <fieldset class="field"><legend class="lab" style="margin-bottom:7px">Team</legend>
+          <div class="segf">
+            <input type="radio" name="team" id="t1" value="I have a team" checked><label for="t1">I have a team</label>
+            <input type="radio" name="team" id="t2" value="Match me with a team"><label for="t2">Match me with a team</label>
+          </div>
+        </fieldset>
+        <div class="field" id="teamname-wrap"><label for="teamname">Team name and members <span class="opt">(optional)</span></label><input type="text" id="teamname" name="teamname" placeholder="Team name, then up to 4 names"></div>
+        <fieldset class="field"><legend class="lab" style="margin-bottom:7px">Tracks you are interested in</legend><div class="segf" id="trackpick"><input type="checkbox" id="tk0" value="Eyes on Site"><label for="tk0">Eyes on Site</label><input type="checkbox" id="tk1" value="Machines That Talk"><label for="tk1">Machines That Talk</label><input type="checkbox" id="tk2" value="Drawings to Intelligence"><label for="tk2">Drawings to Intelligence</label><input type="checkbox" id="tk3" value="Project Agents"><label for="tk3">Project Agents</label><input type="checkbox" id="tk4" value="Digital Twins"><label for="tk4">Digital Twins</label><input type="checkbox" id="tk5" value="BIM Intelligence"><label for="tk5">BIM Intelligence</label><input type="checkbox" id="tk6" value="Procurement and Supply Chain"><label for="tk6">Procurement and Supply Chain</label><input type="checkbox" id="tk7" value="Smart Glasses, AR and VR"><label for="tk7">Smart Glasses, AR and VR</label><input type="checkbox" id="tk8" value="Open Challenge"><label for="tk8">Open Challenge</label></div></fieldset>
+        <div class="field"><label for="skills">Skills you bring <span class="opt">(optional)</span></label><textarea id="skills" name="skills" placeholder="Computer vision, data, software, construction, XR"></textarea></div>
+        <label class="check"><input type="checkbox" id="age" required aria-describedby="e-age"><span>I am 18 or older.</span></label>
+        <label class="check"><input type="checkbox" id="terms" required aria-describedby="e-age"><span>I accept the code of conduct, liability waiver and photo release.</span></label>
+        <label class="check"><input type="checkbox" id="jobs"><span>I want to hear about job opportunities with ConForge, including the interview fast-track.</span></label>
+        <div class="err checks-err" id="e-age"></div>
+        <button class="btn btn-p" type="submit" id="submitbtn">Register<span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="done" id="done" role="status" tabindex="-1">
+        <div class="label">Registration</div>
+        <h3 id="done-h">Your registration is ready.</h3>
+        <p id="done-p" style="color:var(--tx2)"></p>
+        <pre id="summary"></pre>
+        <div class="cta">
+          <a class="btn btn-p btn-plain" id="mailbtn" href="#" style="display:none" rel="noopener">Send to careers@conforgeai.com</a>
+          <button class="btn btn-g btn-plain" id="copybtn" type="button">Copy details</button>
+          <button class="btn btn-g btn-plain" id="againbtn" type="button">Edit</button>
+        </div>
+        <p class="small" id="done-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-top:56px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.fcols h4{font:500 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:16px}
+.fcols ul{list-style:none;display:grid;gap:9px}
+.fcols li,.fcols a{font-size:15px;color:var(--tx2)}
+.fcols a:hover{color:#fff}
+.giant{padding-top:clamp(40px,8vw,96px);padding-bottom:clamp(24px,4vw,40px)}
+.giant img{width:100%;height:auto}
+.js .giant img{transform:translateY(30%);opacity:.0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
+.js .giant.in img{transform:none;opacity:1}
+.fbot{border-top:1px solid var(--line)}
+.fbot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:18px;padding-bottom:26px;color:var(--tx3)}
+.fbot p{font-size:13px;max-width:72ch;text-transform:none;letter-spacing:0;font-family:var(--fb)}
+@media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.fcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+  <div class="wrap fcols">
+    <div><h4>Sitemap</h4><ul><li><a href="#challenge">Challenge</a></li><li><a href="#tracks">Tracks</a></li><li><a href="#weekend">Weekend</a></li><li><a href="#prizes">Prizes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#register">Register</a></li></ul></div>
+    <div><h4>Event</h4><ul><li>Louisiana Construction Hackathon by ConForge</li><li>January 16–17, 2027</li><li>4750 Sherwood Common Blvd., Baton Rouge, LA</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=4750+Sherwood+Common+Blvd+Baton+Rouge+LA" rel="noopener">Open in maps →</a></li></ul></div>
+    <div><h4>Presented by</h4><ul><li><a href="https://www.fsgrp.com/" rel="noopener">Five-S Group</a></li><li>Organized by ConForge AI</li><li>For construction that forges ahead.</li></ul></div>
+  </div>
+  <div class="wrap giant" id="giant"><img src="/hackathon/assets/logo-wordmark-white.png" alt="ConForge AI" width="900" height="110"></div>
+  <div class="fbot"><div class="wrap mono"><span>© 2026 ConForge AI LLC</span><p>The code of conduct, liability waiver and photo release are accepted at registration. Schedule and tracks may be refined before the event. Changes are announced to registered participants.</p></div></div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+/* ============================================================
+   CONFIG: set these two values before the page goes live.
+   REGISTRATION_ENDPOINT: a URL that accepts a POST with JSON and stores the sign-up.
+   REGISTRATION_EMAIL:    the inbox that receives sign-ups (used for "Send by email").
+   ============================================================ */
+var CONFIG = { REGISTRATION_ENDPOINT: "/api/hackathon/register", REGISTRATION_EMAIL: "careers@conforgeai.com" };
+{
+var $=function(id){return document.getElementById(id)};
+var root=document.documentElement;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function pad(n){return String(n).padStart(2,'0')}
+function onView(el,fn,th,margin){var io=new IntersectionObserver(function(es){es.forEach(function(e){fn(e.isIntersecting,e)})},{threshold:th||0,rootMargin:margin||'0px'});io.observe(el);return io}
+var after=[];
+
+/* ================= live build engine ================= */
+var building=root.classList.contains('building');
+var CUR={'Agent 01':['#5929D6','#fff'],'Design':['#CDBFF3','#111827'],'Writer':['#F7F8FA','#111827'],'Ops':['#825EE0','#fff'],'Dev':['#0B6E5B','#fff'],'QA':['#B6D4CE','#111827'],'Research':['#391A89','#fff'],'Data':['#AC94EA','#111827']};
+var layer=$('curs'), skipBtn=$('skip'), done=false, live=[];
+function wrapChars(el){
+  var out=[];
+  (function walk(n){
+    [].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        if(!c.textContent.trim())return;
+        var f=document.createDocumentFragment();
+        for(var i=0;i<c.textContent.length;i++){var s=document.createElement('span');s.className='ch';s.textContent=c.textContent[i];f.appendChild(s);out.push(s)}
+        c.parentNode.replaceChild(f,c);
+      } else if(c.nodeType===1&&c.namespaceURI!=='http://www.w3.org/2000/svg') walk(c);
+    });
+  })(el);
+  return out;
+}
+function prep(){
+  document.querySelectorAll('[data-b]').forEach(function(el){
+    var k=el.dataset.b;
+    if(k==='type'){el._ch=wrapChars(el);el.classList.add('bwait')}
+    else if(k==='draw'){el.classList.add('bdraw')}
+    else el.classList.add('bfade');
+    el.classList.add('ready');
+  });
+}
+function svgs(bg){
+  return '<svg class="s-ptr" viewBox="0 0 18 18"><path d="M2 1.5 15.5 8 9 9.6 6.4 16z" fill="'+bg+'" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+   +'<svg class="s-beam" viewBox="0 0 18 24"><path d="M5 2h8M5 22h8M9 2v20" stroke="'+bg+'" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'
+   +'<svg class="s-x" viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" stroke="'+bg+'" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+function mkCur(name,sec){
+  var c=CUR[name]||CUR['Agent 01'], d=document.createElement('div');
+  d.className='cur m-ptr';d.style.opacity='0';
+  d.innerHTML=svgs(c[0])+'<span class="dim"></span><span class="tag" style="background:'+c[0]+';color:'+c[1]+'">'+name+'</span>';
+  layer.appendChild(d);
+  var r=sec.getBoundingClientRect(), cur={el:d};
+  place(cur,r.left+scrollX+r.width*(.3+Math.random()*.5),r.top+scrollY+40+Math.random()*60,true);
+  live.push(cur);
+  requestAnimationFrame(function(){d.style.opacity='1'});
+  return cur;
+}
+function place(c,x,y,fast){c.el.classList.toggle('fast',!!fast);c.el.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'}
+function mode(c,m){c.el.classList.remove('m-ptr','m-beam','m-x');c.el.classList.add('m-'+m)}
+function settle(el){
+  if(el.dataset.b==='type'){(el._ch||[]).forEach(function(s){s.classList.add('on')});el.classList.remove('bwait')}
+  else if(el.dataset.b==='draw'){el.classList.remove('bdraw','go')}
+  else el.classList.add('go');
+  if(el.classList.contains('eyebrow'))el.classList.add('drawn');
+  el.classList.add('built');
+}
+async function runItem(c,el){
+  if(done)return settle(el);
+  var sx=scrollX,sy=scrollY,k=el.dataset.b,q=el.dataset.q||(innerWidth<700?'1':'');
+  if(k==='type'){
+    var ch=el._ch||[];if(!ch.length)return settle(el);
+    mode(c,'beam');var r0=ch[0].getBoundingClientRect();
+    place(c,r0.left+sx,r0.top+sy+r0.height/2);await sleep(380);
+    var sp=+(el.dataset.speed||(el.tagName==='H1'?42:el.tagName==='H2'?30:18));if(innerWidth<700)sp=Math.max(3,sp*.55);var per=Math.max(1,Math.round(16/sp)), wait=Math.max(16,sp);
+    for(var i=0;i<ch.length;i+=per){
+      if(done)return settle(el);
+      for(var j=i;j<Math.min(i+per,ch.length);j++)ch[j].classList.add('on');
+      var r=ch[Math.min(i+per,ch.length)-1].getBoundingClientRect();
+      place(c,r.right+scrollX+1,r.top+scrollY+r.height/2,true);
+      await sleep(wait);
+    }
+    settle(el);
+  } else if(k==='draw'){
+    mode(c,'x');var r=el.getBoundingClientRect();
+    c.el.querySelector('.dim').textContent=Math.round(r.width)+' × '+Math.round(r.height);
+    place(c,r.left+sx,r.top+sy);await sleep(q?240:400);if(done)return settle(el);
+    var dur=q?320:620;
+    el.style.transition='clip-path '+dur+'ms cubic-bezier(.22,.61,.36,1)';
+    el.classList.add('go');
+    c.el.style.transition='transform '+dur+'ms cubic-bezier(.22,.61,.36,1)';
+    place(c,r.right+sx,r.bottom+sy);
+    await sleep(dur+40);c.el.style.transition='';el.style.transition='';
+    settle(el);
+  } else {el.classList.add('go');await sleep(120);settle(el)}
+}
+async function build(sec){
+  if(sec._b)return;sec._b=1;
+  var items=[].slice.call(sec.querySelectorAll('[data-b]')).filter(function(e){return !e.classList.contains('built')});
+  var names=(sec.dataset.cursors||'Agent 01').split(','), lanes={};
+  items.forEach(function(el){var l=+(el.dataset.lane||0);(lanes[l]=lanes[l]||[]).push(el)});
+  skipBtn.classList.add('show');
+  await Promise.all(Object.keys(lanes).map(async function(l){
+    if(done){lanes[l].forEach(settle);return}
+    var c=mkCur(names[l%names.length],sec);await sleep(60+l*140);
+    for(var i=0;i<lanes[l].length;i++)await runItem(c,lanes[l][i]);
+    mode(c,'ptr');c.el.style.opacity='0';await sleep(350);c.el.remove();live=live.filter(function(x){return x!==c});
+  }));
+  sec._done=1;(sec._cb||[]).forEach(function(f){f()});
+  if(!document.querySelector('[data-build]:not([data-built])')&&!live.length)skipBtn.classList.remove('show');
+  sec.setAttribute('data-built','');
+  if(!live.length)skipBtn.classList.remove('show');
+}
+function whenBuilt(sec,f){if(!building||done||sec._done)f();else(sec._cb=sec._cb||[]).push(f)}
+function finishAll(){
+  done=true;
+  document.querySelectorAll('[data-b]').forEach(settle);
+  live.forEach(function(c){c.el.remove()});live=[];
+  document.querySelectorAll('[data-build]').forEach(function(s){s._done=1;(s._cb||[]).forEach(function(f){f()});s._cb=[]});
+  skipBtn.classList.remove('show');root.classList.remove('building');
+  try{sessionStorage.setItem('cf-skip','1')}catch(e){}
+}
+skipBtn.addEventListener('click',finishAll);
+if(building){
+  prep();
+  document.querySelectorAll('[data-build]').forEach(function(sec){
+    var io=onView(sec,function(v){if(v){io.disconnect();build(sec)}},0,'0px 0px -18% 0px');
+  });
+} else {
+  document.querySelectorAll('.eyebrow').forEach(function(e){e.classList.add('drawn')});
+}
+
+/* ================= hero workflow ================= */
+(function(){
+  var flow=$('flow'),wires=$('wires'),agent=$('agent'),ins=[].slice.call(document.querySelectorAll('#ins .node')),outs=[].slice.call(document.querySelectorAll('#outs .node'));
+  var tags=[].slice.call(document.querySelectorAll('#atags span')),tx=$('tasktx'),prog=$('prog'),ast=$('ast'),logl=$('logl');
+  var S=[
+    {i:0,o:0,t:'Checking PPE on the Level 3 pour from site video',g:[0,3],l:'eyes-on-site · hazard alert sent to the superintendent'},
+    {i:1,o:1,t:'Matching idle hours to fuel burn across 14 machines',g:[1],l:'machines-that-talk · daily report filed to the project record'},
+    {i:2,o:2,t:'Comparing Rev C to Rev B and drafting an RFI',g:[2,3],l:'drawings-to-intelligence · RFI draft ready for review'}
+  ];
+  function wire(){
+    var fr=flow.getBoundingClientRect();if(fr.width<900){wires.innerHTML='';return}
+    var ar=agent.getBoundingClientRect(),h='';
+    function mid(el){var r=el.getBoundingClientRect();return r}
+    ins.forEach(function(n,k){var r=mid(n),x1=r.right-fr.left,y1=r.top+r.height/2-fr.top,x2=ar.left-fr.left,y2=ar.top+ar.height*(.3+.2*k)-fr.top,cx=(x1+x2)/2;h+='<path id="wi'+k+'" d="M'+x1+' '+y1+' C'+cx+' '+y1+' '+cx+' '+y2+' '+x2+' '+y2+'"/>'});
+    outs.forEach(function(n,k){var r=mid(n),x2=r.left-fr.left,y2=r.top+r.height/2-fr.top,x1=ar.right-fr.left,y1=ar.top+ar.height*(.3+.2*k)-fr.top,cx=(x1+x2)/2;h+='<path id="wo'+k+'" d="M'+x1+' '+y1+' C'+cx+' '+y1+' '+cx+' '+y2+' '+x2+' '+y2+'"/>'});
+    wires.setAttribute('viewBox','0 0 '+fr.width+' '+fr.height);wires.innerHTML=h;
+  }
+  var ro=new ResizeObserver(wire);ro.observe(flow);
+  function clear(){ins.concat(outs).forEach(function(n){n.classList.remove('act')});tags.forEach(function(t){t.classList.remove('on')});wires.querySelectorAll('path').forEach(function(p){p.classList.remove('live')});prog.style.width='0';tx.textContent=''}
+  function hhmmss(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+  function staticShow(){var s=S[0];ins[s.i].classList.add('act');outs[s.o].classList.add('act');tx.textContent=s.t;prog.style.width='100%';s.g.forEach(function(g){tags[g].classList.add('on')});logl.textContent=s.l}
+  if(reduce){wire();staticShow();return}
+  var vis=true,k=0,run=false;
+  onView(flow,function(v){vis=v;if(v&&!run)loop()},0);
+  async function loop(){
+    run=true;
+    while(vis){
+      var s=S[k%S.length];k++;clear();ast.textContent='RUNNING';
+      ins[s.i].classList.add('act');var w=$('wi'+s.i);if(w)w.classList.add('live');await sleep(700);
+      for(var i=0;i<=s.t.length;i++){tx.textContent=s.t.slice(0,i);await sleep(26)}
+      s.g.forEach(function(g){tags[g].classList.add('on')});
+      for(var p=0;p<=100;p+=5){prog.style.width=p+'%';await sleep(60)}
+      if(w)w.classList.remove('live');var wo=$('wo'+s.o);if(wo)wo.classList.add('live');
+      await sleep(500);outs[s.o].classList.add('act');ast.textContent='DONE';
+      logl.textContent=hhmmss()+' · '+s.l;
+      await sleep(2000);
+    }
+    run=false;
+  }
+  whenBuilt(document.querySelector('.hero'),function(){wire();if(vis&&!run)loop()});
+})();
+
+/* countdown */
+(function(){
+  var start=new Date('2027-01-16T08:00:00-06:00').getTime(),end=new Date('2027-01-17T17:00:00-06:00').getTime(),box=$('count'),t=null;
+  function tick(){
+    var now=Date.now(),d=start-now;
+    if(now>=end||d<=0){box.innerHTML='<p>'+(now>=end?'The weekend has wrapped.':'The hackathon is underway.')+'</p>';clearInterval(t);return}
+    var s=Math.floor(d/1000);$('cd-d').textContent=pad(Math.floor(s/86400));$('cd-h').textContent=pad(Math.floor(s%86400/3600));$('cd-m').textContent=pad(Math.floor(s%3600/60));$('cd-s').textContent=pad(s%60);
+  }
+  tick();onView(box,function(v){clearInterval(t);if(v){tick();t=setInterval(tick,1000)}},0);
+})();
+
+/* mobile menu + sticky CTA */
+(function(){
+  var b=$('menu'),n=$('mnav');
+  function set(o){b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');n.hidden=!o}
+  b.addEventListener('click',function(){set(n.hidden)});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!n.hidden){set(false);b.focus()}});
+  addEventListener('resize',function(){if(innerWidth>980&&!n.hidden)set(false)});
+  var m=$('mcta'),heroOut=false,regIn=false;
+  function upd(){var s=heroOut&&!regIn;m.classList.toggle('show',s);m.setAttribute('aria-hidden',s?'false':'true');m.querySelector('a').tabIndex=s?0:-1}
+  onView(document.querySelector('.evt'),function(v){heroOut=!v&&document.querySelector('.evt').getBoundingClientRect().top<0;upd()},0);
+  onView($('register'),function(v){regIn=v;upd()},0);
+})();
+
+/* weekend-in-numbers calculator */
+(function(){
+  var r=$('r-team'),seg=$('placeseg'),place=2000;
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function upd(){
+    var t=+r.value;r.style.setProperty('--v',((t-1)/3*100)+'%');
+    $('o-team').textContent=t+(t===1?' person':' people');
+    $('o-hours').textContent=(10*t)+'–'+(11*t);
+    $('o-prize').textContent=fmt(place/t);
+    $('o-note').textContent=t===1?'Signing up solo? You can also be matched into a team on Saturday at 9:45 AM. About 10 to 11 hours of build time per person.':'About 10 to 11 hours of build time per person across the two days. An even prize split is an illustration; teams decide their own split.';
+  }
+  r.addEventListener('input',upd);
+  seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;place=+b.dataset.v;[].forEach.call(seg.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});upd()});
+  upd();
+})();
+
+/* counters, bars, steps, giant */
+(function(){
+  function count(el){
+    if(el._c)return;el._c=1;var to=+el.dataset.count;
+    if(reduce){el.textContent=to.toLocaleString('en-US');return}
+    var s=performance.now(),D=1300;
+    (function f(n){var p=Math.min((n-s)/D,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(s);
+  }
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var sec=el.closest('[data-build]');
+    var io=onView(el,function(v){if(!v)return;io.disconnect();var go=function(){var it=el.closest('[data-b]');if(!it||!building||done||it.classList.contains('built'))count(el);else setTimeout(go,200)};go()},.6);
+  });
+  var bars=$('bars');onView(bars,function(v){if(v)whenBuilt($('prizes'),function(){bars.classList.add('lit')})},.4);
+  var st=$('steps');onView(st,function(v){if(v)whenBuilt($('how'),function(){st.classList.add('lit')})},.4);
+  var g=$('giant');onView(g,function(v){if(v)g.classList.add('in')},.2);
+})();
+
+/* stacking day cards */
+(function(){
+  var days=[].slice.call(document.querySelectorAll('#stack .day'));if(days.length<2||reduce)return;
+  function upd(){
+    if(innerWidth<=900){days[0].style.transform='';return}
+    var t=days[1].getBoundingClientRect().top,h=innerHeight,p=Math.max(0,Math.min(1,(h-t)/(h-112)));
+    days[0].style.transform='scale('+(1-.05*p)+')';days[0].style.opacity=String(1-.35*p);
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* nav scrollspy */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  onView(document.querySelector('.hero'),function(v){if(v)links.forEach(function(x){x.classList.remove('on')})},0,'-45% 0px -50% 0px');
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));onView(s,function(v){if(v)links.forEach(function(x){x.classList.toggle('on',x===a)})},0,'-45% 0px -50% 0px')});
+})();
+
+document.querySelectorAll('input[name=team]').forEach(function(r){r.addEventListener('change',function(){$('teamname-wrap').style.display=$('t1').checked?'grid':'none'})});
+
+/* registration */
+(function(){
+  var form=$('form'), done=$('done');
+  var checks={
+    name:function(){return $('name').value.trim()?'':'Enter your full name.'},
+    email:function(){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())?'':'Enter a valid email address.'},
+    age:function(){return ($('age').checked&&$('terms').checked)?'':'Tick both boxes above to continue.'}
+  };
+  function set(k){ var msg=checks[k](); $('e-'+k).textContent=msg; var f=k==='age'?[$('age'),$('terms')]:[$(k)]; f.forEach(function(x){x.setAttribute('aria-invalid',msg?'true':'false')}); return msg; }
+  ['name','email'].forEach(function(k){ $(k).addEventListener('blur',function(){ if($(k).value.trim()) set(k); }); $(k).addEventListener('input',function(){ if($(k).getAttribute('aria-invalid')==='true') set(k); }); });
+  [$('age'),$('terms')].forEach(function(x){x.addEventListener('change',function(){ if($('e-age').textContent) set('age'); })});
+  function vals(){ return {
+    tracks:[].map.call(document.querySelectorAll('#trackpick input:checked'),function(i){return i.value}),
+    team:document.querySelector('input[name=team]:checked').value };}
+  function build(){
+    var v=vals();
+    return ['Louisiana Construction Hackathon by ConForge: registration',
+      'Name: '+$('name').value.trim(),'Email: '+$('email').value.trim(),
+      'Organization or school: '+($('org').value.trim()||'None given'),'Role: '+$('role').value,
+      'Team: '+v.team+($('t1').checked&&$('teamname').value.trim()?' ('+$('teamname').value.trim()+')':''),
+      'Tracks: '+(v.tracks.join(', ')||'None selected'),'Skills: '+($('skills').value.trim()||'None given'),
+      '18 or older: yes',
+      'Accepted code of conduct, waiver and photo release: yes',
+      'Wants job opportunities and interview fast-track: '+($('jobs').checked?'yes':'no')].join('\n');
+  }
+  function payload(){ var v=vals(); return {event:'Louisiana Construction Hackathon by ConForge',name:$('name').value.trim(),email:$('email').value.trim(),organization:$('org').value.trim(),role:$('role').value,team:v.team,teamDetails:$('teamname').value.trim(),tracks:v.tracks,skills:$('skills').value.trim(),hp_k7:$('hp_k7').value,over18:$('age').checked,acceptedTerms:$('terms').checked,jobs:$('jobs').checked}; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    $('form-status').textContent='';
+    var bad=['name','email','age'].filter(function(k){return set(k)});
+    var sum=$('sumerr');
+    if(bad.length){
+      $('sumlist').innerHTML=bad.map(function(k){return '<li>'+checks[k]()+'</li>'}).join('');
+      $(bad[0]==='age'?'age':bad[0]).focus(); return;
+    }
+    $('sumlist').innerHTML='';
+    var text=build(); $('summary').textContent=text;
+    var mail=CONFIG.REGISTRATION_EMAIL, mb=$('mailbtn'), note='';
+    if(mail){ mb.href='mailto:'+mail+'?subject='+encodeURIComponent('Hackathon registration: '+$('name').value.trim())+'&body='+encodeURIComponent(text); }
+    function showFallback(on){ mb.style.display=on&&mail?'inline-flex':'none'; $('copybtn').style.display=on?'':'none'; $('againbtn').style.display=on?'':'none'; $('summary').style.display=on?'':'none'; }
+    function showDone(){ $('done-note').textContent=note; form.style.display='none'; done.classList.add('show'); done.focus(); }
+    showFallback(!CONFIG.REGISTRATION_ENDPOINT);
+    if(CONFIG.REGISTRATION_ENDPOINT){
+      var status=$('form-status'), btn=$('submitbtn');
+      btn.disabled=true; status.textContent='Sending your registration…';
+      fetch(CONFIG.REGISTRATION_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())})
+        .then(function(r){ if(!r.ok) throw 0; form.reset(); $('teamname-wrap').style.display='grid'; status.textContent='You are registered. The organizers have your details.'; })
+        .catch(function(){ status.textContent=''; showFallback(true); $('done-h').textContent='We could not send that.'; $('done-p').textContent='Use Send by email or Copy details below, and send them to the organizers.'; showDone(); })
+        .then(function(){ btn.disabled=false; });
+      return;
+    } else if(mail){ $('done-h').textContent='One more step.'; $('done-p').textContent='Select the button below. Your email app opens a message to '+mail+' with your details filled in; press send there to complete your registration.'; note='If your email app does not open, select Copy details and email them to '+mail+'.'; }
+    else { $('done-h').textContent='Your registration is ready.'; $('done-p').textContent='Copy your details below.'; note='Preview mode: this page is not connected to an inbox yet, so nothing has been sent.'; }
+    showDone();
+  });
+  $('copybtn').addEventListener('click',function(){
+    var b=this,t=$('summary').textContent;
+    function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy details'},1800)}
+    function sel(){var r=document.createRange();r.selectNodeContents($('summary'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C';}
+    try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}
+  });
+  $('againbtn').addEventListener('click',function(){done.classList.remove('show');form.style.display='block';$('name').focus();});
+})();
+}
+
+</script>
 </body>
 </html>

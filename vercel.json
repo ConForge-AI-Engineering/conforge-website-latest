@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "(www\\.)?conforgeai\\.com" }],
+      "destination": "https://conforge.si/:path*",
+      "permanent": false
+    }
+  ]
+}
