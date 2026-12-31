@@ -346,13 +346,17 @@ html.film #load img{ display:none }
 html.film #load::after{ top:0; left:0; width:100%; height:2px; translate:none }
 html.film #gl{ opacity:0; transition:opacity 1.1s linear }
 html.film.ready #gl{ opacity:1 }
-/* main.js adds .lit once it has taken over the opening words (or the visitor has scrolled past them) */
+/* Until the film starts, the opening words hold the screen however far the visitor scrolls into it, so it is never empty.
+   main.js then adds .lit; if the visitor has scrolled on by that time, the opening words fade out, that one time.
+   Sticky keeps them inside the film, so they never cover the sections below it */
 html.film:not(.lit) #top{ visibility:visible }
+html.film:not(.lit) #top,html.film #top:not(.live){ position:sticky }
 html.film:not(.lit) #top::before{ opacity:1 }
-html.film:not(.lit) #top [data-in]{ opacity:1; transition:none }
-html.film:not(.lit) #top [data-in] .l{ transform:none; transition:none }
+html.film:not(.lit) :is(#top,#road) [data-in]{ opacity:1; transition:none }
+html.film:not(.lit) :is(#top,#road) [data-in] .l{ transform:none; transition:none }
 html.film:not(.lit) #top a{ pointer-events:auto }
-html.film:not(.lit) #road{ visibility:hidden }
+html.film.lit #top{ animation:leave .35s }
+@keyframes leave{ 0%,100%{ visibility:visible } }
 
 /* Reserve the film's scroll height before main.js measures it, so the page below does not jump (layout shift) or load its
    photos early. The number is main.js's scroll per chapter (SUM) plus one screen; main.js then sets the exact height. */

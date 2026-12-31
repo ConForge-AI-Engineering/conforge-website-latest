@@ -244,7 +244,8 @@
 <script>
 document.documentElement.classList.add('js');
 // the moving pictures need WebGL 2 and motion; without them the page is a plain, complete document
-try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) { document.documentElement.classList.add('film'); document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="data/core.json" as="fetch" crossorigin>'); } } catch (e) {}
+// the 3D data is 4 MB: at low priority it stays behind the page's own files
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) { document.documentElement.classList.add('film'); document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="data/core.json" as="fetch" crossorigin fetchpriority="low">'); } } catch (e) {}
 if (!document.documentElement.classList.contains('film')) document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="img/labs.webp" imagesrcset="img/labs-960.webp 960w, img/labs.webp 1920w" imagesizes="(max-width:900px) 107vw, 100vw" fetchpriority="high">');
 </script>
 <link rel="stylesheet" href="css/fonts.css">
@@ -255,6 +256,8 @@ if (!document.documentElement.classList.contains('film')) document.head.insertAd
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <link rel="modulepreload" href="js/page.js">
 <link rel="modulepreload" href="js/menu.js">
+<!-- the menu cannot start before this file is in, so it is asked for ahead of the 3D files -->
+<link rel="preload" as="script" href="lib/lenis.min.js">
 <script>
 if (document.documentElement.classList.contains('film')) for (const m of ['js/world.js','lib/three.module.js','lib/three.core.js','js/ink.js','js/post.js','js/soil.js','js/cloud.js','js/assets.js','js/home.js','js/film.js','js/kit.js','js/build.js','js/shots/hero.js','js/shots/ground.js','js/shots/plan.js','js/shots/sheet.js','js/shots/way.js','js/shots/core.js','js/shots/mind.js','js/shots/board.js','js/shots/pages.js','js/shots/dig.js','js/shots/hats.js','js/shots/office.js','js/shots/kinds.js','js/shots/city.js','js/shots/road.js']) document.head.insertAdjacentHTML('beforeend', `<link rel="modulepreload" href="${m}">`);
 </script>

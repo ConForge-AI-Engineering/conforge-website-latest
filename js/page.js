@@ -1,9 +1,8 @@
 // Inside pages: the same world as the homepage, seen from other places. A full-screen picture opens the page; beside the text the picture becomes a panel; the last one leads on to the next page.
 import { menu } from './menu.js';
 
-// the 3D is downloaded only by a page that shows it
+// the 3D: the end of this file downloads it, only on a page that shows it
 let World, clamp, lerp, smooth, ease, damp, loadPack, Home;
-if (document.documentElement.classList.contains('film')) [{ World, clamp, lerp, smooth, ease, damp }, { loadPack }, { Home }] = await Promise.all([import('./world.js'), import('./assets.js'), import('./home.js')]);
 
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 
@@ -43,21 +42,26 @@ const SEEN = [['Soil', [-1.4, .62, -8.6]], ['Rock', [2.42, .30, -8.7]], ['Person
 
 // the schedule on the Super Intelligence page
 const SAY = ['As planned', 'Steel will arrive two days late', 'Four activities wait for that steel', 'Work that does not need it moves forward', 'A new look-ahead is ready for review', 'Changed and approved by the project manager', 'With every crew, the same day'];
-const narrow = matchMedia('(max-width:900px)'), steps = $$('.split .b'), parts = $$('.plan .b'), board = $('.board'), first = $('.open .in'), head = $('header'), place = {}; let vh = innerHeight, was = 0;
+const narrow = matchMedia('(max-width:900px)'), splits = $$('.split'), steps = $$('.split .b'), parts = $$('.plan .b'), board = $('.board'), first = $('.open .in'), head = $('header'), place = {}; let vh = innerHeight, was = 0, live = false;   // live: the picture is up
 
 /** where things are on the page */
 function measure() { vh = innerHeight; const y = scrollY, box = s => { const r = $(s)?.getBoundingClientRect(); return r ? [r.top + y, r.bottom + y] : [1e9, 1e9]; }; { const q = $$('.split'); place.split = q.length ? [q[0].getBoundingClientRect().top + y, q[q.length - 1].getBoundingClientRect().bottom + y] : [1e9, 1e9]; } place.next = box('.next'); if (board) root.style.setProperty('--bd', board.offsetHeight + 'px'); place.steps = steps.map(e => { const r = e.getBoundingClientRect(); return [r.top + y, r.height]; }); }
 /** the last one whose words have come far enough up the screen */
 const reached = list => { let k = 0; list.forEach((e, i) => { if (e.getBoundingClientRect().top < vh * (narrow.matches ? .74 : .5)) k = i; }); return k; };
 function reading() {
-  const y = scrollY; if (y < vh * 1.4 && root.classList.contains('film')) first.style.opacity = 1 - clamp((y / vh - .10) / .24); if (Math.abs(y - was) > 5) { head.classList.toggle('away', y > was && y > vh * .7); was = y; }
-  if (steps.length) { const k = reached(steps); steps.forEach((b, i) => { if (!b.closest('.wide')) b.classList.toggle('on', i === k); }); }
+  // the words over a whole-screen picture come and go with it. Until the first picture is up, they follow the scroll alone, so the screen is never empty
+  const y = scrollY; if (live && y < vh * 1.4 && root.classList.contains('film')) first.style.opacity = 1 - clamp((y / vh - .10) / .24); if (Math.abs(y - was) > 5) { head.classList.toggle('away', y > was && y > vh * .7); was = y; }
+  if (steps.length) {
+    let k = reached(steps); if (!live && k && steps[k].querySelector('.in').getBoundingClientRect().top > vh * .9) k--;   // its words are not on the screen yet
+    const inside = !live && splits[0].getBoundingClientRect().top < vh * .62 && splits[splits.length - 1].getBoundingClientRect().bottom > vh * .42;
+    steps.forEach((b, i) => { const wide = b.closest('.wide'); if (!wide || !live) b.classList.toggle('on', i === k && (!wide || inside)); });
+  }
   if (board) { const k = parts[0].getBoundingClientRect().top < vh * (narrow.matches ? .74 : .5) ? reached(parts) + 1 : 0; if (board.dataset.k !== String(k)) { board.dataset.k = k; board.className = 'board s' + k; $('.state', board).textContent = SAY[k]; } parts.forEach((b, i) => b.classList.toggle('on', i === Math.max(0, k - 1))); }
 }
 
 function start(hold) {
   const gl = $('#gl'); let world; try { world = new World(gl); } catch (e) { root.classList.remove('film'); return; }
-  const fine = matchMedia('(pointer:fine)').matches, ptr = { x: 0, y: 0 }; if (fine && window.Lenis) hold.lenis = new window.Lenis({ lerp: .11, wheelMultiplier: .95 }); window.__lenis = hold.lenis;
+  const fine = matchMedia('(pointer:fine)').matches, ptr = { x: 0, y: 0 };
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   const list = [$('.open'), ...steps, $('.next')].filter(Boolean).map(el => ({ el, scene: el.dataset.scene, full: !el.matches('.b'), panel: el.matches('.b') && !el.closest('.wide') }));
   loadPack('data/core.json', 4.1e6, f => $('#load').style.setProperty('--l', f * .96)).then(core => {
@@ -78,8 +82,9 @@ function start(hold) {
       if (!J && (y > s1 && y + vh < n0 || y > n1)) return;                                                  // the picture is out of sight
       let n = 0; if (y > s1) n = list.length - 1; else if (y > s0 - vh * .62) { n = 1; place.steps.forEach(([top], i) => { if (y + turn > top) n = i + 1; }); }
       if (!asked && need >= 0 && n >= need - 2) more();
-      // the words of a whole-screen scene come and go with its picture
-      steps.forEach((e, i) => { if (!list[i + 1].panel) e.classList.toggle('on', !!begun && n === cur && cur === i + 1 && k > .3 && y < s1 - vh * .42); });
+      // the words of a whole-screen scene come and go with its picture, from the moment the first picture is up
+      live ||= !!begun && n === cur && k > .3;
+      if (live) steps.forEach((e, i) => { if (!list[i + 1].panel) e.classList.toggle('on', n === cur && cur === i + 1 && k > .3 && y < s1 - vh * .42); });
       // one picture goes dark, the next one lights up
       if (n !== cur && !J) { k = list[n].scene === list[cur].scene && !list[n].full && !list[cur].full ? k : k - dt / .16; if (k <= 0 || list[n].scene === list[cur].scene || !begun) { const f = list[n].panel !== list[cur].panel; cur = n; p = NaN; if (f) size(); } } else k = begun ? Math.min(1, k + dt / .55) : 1;
       const b = list[cur], S = SCENES[J?.scene || b.scene], q = b.full ? cur ? clamp((y + vh - n0) / vh) : clamp(y / vh) : clamp((y + turn - place.steps[cur - 1][0]) / place.steps[cur - 1][1]); p = J ? J.p ?? .5 : isNaN(p) ? q : damp(p, q, 9, dt);
@@ -88,6 +93,8 @@ function start(hold) {
       const seen = !J && b.scene === 'under' && k > .7, r = seen && gl.getBoundingClientRect(), low = seen && narrow.matches ? b.el.querySelector('.in').lastElementChild.getBoundingClientRect().bottom + 16 : 0; pins.forEach((o, i) => { if (seen) { world.project(o.at, P); o.el.style.transform = `translate3d(${(r.left + P.x * r.width).toFixed(1)}px,${(r.top + P.y * r.height).toFixed(1)}px,0)`; o.el.style.setProperty('--d', i * .14 + 's'); } o.el.classList.toggle('on', seen && P.x > .08 && P.x < .84 && r.top + P.y * r.height > low); });
       if (!begun) { begun = now; $('#load').style.setProperty('--l', 1); setTimeout(() => { root.classList.add('ready'); window.ready = true; measure(); }, 160); }
     };
+    // smooth scrolling starts with the 3D. It moves the page only while the 3D runs, so any earlier it would block the mouse wheel
+    if (fine && window.Lenis) { window.__lenis = hold.lenis = new window.Lenis({ lerp: .11, wheelMultiplier: .95 }); if (root.classList.contains('nav-on')) hold.lenis.stop(); }
     requestAnimationFrame(frame); window.H = home; window.W = world; if (need < 0 || need > 2) home.warm(times());
   }).catch(e => { console.error(e); root.classList.remove('film', 'panel'); });
 }
@@ -96,5 +103,9 @@ if ($('.open')) {
   const hold = {}; menu(on => on ? hold.lenis?.stop() : hold.lenis?.start());
   addEventListener('scroll', reading, { passive: true }); addEventListener('resize', () => { measure(); reading(); }); measure(); reading();
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.rise').forEach(e => io.observe(e)); } else $$('.rise').forEach(e => e.classList.add('on'));
-  if (root.classList.contains('film')) start(hold);
+  // the 3D comes last, so the menu and the words work while it downloads
+  if (root.classList.contains('film')) {
+    [{ World, clamp, lerp, smooth, ease, damp }, { loadPack }, { Home }] = await Promise.all([import('./world.js'), import('./assets.js'), import('./home.js')]);
+    start(hold);
+  }
 }

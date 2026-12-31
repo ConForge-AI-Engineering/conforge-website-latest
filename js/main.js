@@ -3,9 +3,8 @@ import { splitter } from './words.js';
 import { menu } from './menu.js';
 import { Chart } from './chart.js';
 
-// the 3D is downloaded only by a page that shows it
+// the 3D: the end of this file downloads it, only on a page that shows it
 let World, clamp, lerp, smooth, damp, loadPack, Home;
-if (document.documentElement.classList.contains('film')) [{ World, clamp, lerp, smooth, damp }, { loadPack }, { Home }] = await Promise.all([import('./world.js'), import('./assets.js'), import('./home.js')]);
 
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const PACE = [120, 260, 340, 300, 520, 650, 140, 360, 220], SLOW = [4.86, 250];
@@ -67,14 +66,14 @@ function names(list, a, b, T, home, world, from) {
 function start() {
   let world; try { world = new World($('#gl')); } catch (e) { chart.off(); root.classList.remove('film'); return; }
   const fine = matchMedia('(pointer:fine)').matches, ptr = { x: 0, y: 0 }, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if (fine && window.Lenis && !still) lenis = new window.Lenis({ lerp: .11, wheelMultiplier: .95 });
   measure(); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  addEventListener('scroll', () => { if (scrollY > vh * .3) root.classList.add('lit'); }, { passive: true });    // scrolled on before the film arrived
   if (!still) addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   document.fonts.ready.then(split);
   const TOTAL = 4.1e6; const got = f => $('#load').style.setProperty('--l', f * .96);       // f: share of the pack received, 0 to 1
+  // the plain page takes over at the opening words, which are what the visitor has been looking at. Only once: after that the visitor may be reading further down
+  const toOpening = () => { if (root.classList.contains('film') && scrollY < film.offsetHeight) scrollTo(0, 0); };
   // never leave a visitor on an empty screen: if the film is not ready in time, the plain page takes its place
-  const giveUp = setTimeout(() => { if (window.ready) return; gaveUp = true; chart.off(); lenis?.destroy(); lenis = null; root.classList.remove('film'); film.style.height = ''; quiet(); }, 22000);
+  const giveUp = setTimeout(() => { if (window.ready) return; gaveUp = true; chart.off(); toOpening(); root.classList.remove('film'); film.style.height = ''; quiet(); }, 22000);
   loadPack('data/core.json', TOTAL, got).then(core => {
     if (gaveUp) return; clearTimeout(giveUp);
     const home = new Home(world, core), head = $('header'); let T = toT(scrollY), last = performance.now(), begun = 0, wide = innerWidth, first = true, was = 0, wait, over = false, pace = 0;
@@ -95,8 +94,10 @@ function start() {
       if (Math.abs(goal - T) > 2e-4 || window.jump !== undefined) rested = now; world.crisp(now - rested > 450); home.update(T, dt, ptr); world.render(still ? 0 : dt); words(T, home, world, begun && now - begun > 420); chart.run(sy, holdY);
       if (first) { first = false; $('#load').style.setProperty('--l', 1); setTimeout(() => { begun = performance.now(); root.classList.add('ready'); window.ready = true; requestAnimationFrame(() => { if (!over && pace < .2) home.warm(); }); }, 260); }
     };
+    // smooth scrolling starts with the film. It moves the page only while the film runs, so any earlier it would block the mouse wheel
+    if (fine && window.Lenis && !still) { lenis = new window.Lenis({ lerp: .11, wheelMultiplier: .95 }); if (root.classList.contains('nav-on')) lenis.stop(); }
     requestAnimationFrame(frame); window.H = home; window.W = world; window.toY = toY; window.holds = () => holdY;
-  }).catch(e => { console.error(e); chart.off(); root.classList.remove('film'); film.style.height = ''; });
+  }).catch(e => { console.error(e); chart.off(); toOpening(); root.classList.remove('film'); film.style.height = ''; });
   // the keyboard moves the film to whatever has the focus
   addEventListener('focusin', e => { if (!root.classList.contains('film')) return; const a = e.target.closest?.('.act'); if (a && !a.classList.contains('live')) { const i = items.find(q => q.el.contains(e.target)); go(toY(i ? (i.a + i.b) / 2 : 0), true); } });
 }
@@ -107,7 +108,11 @@ const shut = menu(on => on ? lenis?.stop() : lenis?.start());
 // links and buttons that move the film
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), b = e.target.closest('[data-to]'); if (a) shut();
-  if (!root.classList.contains('film')) return; if (b) return go(toY(+b.dataset.to)); if (a) { e.preventDefault(); go(place(a.getAttribute('href').slice(1))); }
+  if (!marks || !root.classList.contains('film')) return; if (b) return go(toY(+b.dataset.to)); if (a) { e.preventDefault(); go(place(a.getAttribute('href').slice(1))); }
 });
 $('#approve').addEventListener('click', () => { const s = $('#draft'); if (s.classList.contains('done')) return; s.classList.add('done'); $('#approve').textContent = 'Approved'; $('#said').textContent = 'Approved. Both crews get the new dates today.'; window.H?.approve?.(); });
-if (root.classList.contains('film')) start(); else quiet();
+// the 3D comes last, so the menu and the links work while it downloads
+if (root.classList.contains('film')) {
+  [{ World, clamp, lerp, smooth, damp }, { loadPack }, { Home }] = await Promise.all([import('./world.js'), import('./assets.js'), import('./home.js')]);
+  start();
+} else quiet();
