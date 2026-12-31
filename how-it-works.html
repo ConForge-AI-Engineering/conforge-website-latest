@@ -218,17 +218,26 @@
 }
 </script>
 <!-- /seo -->
+<script>
+document.documentElement.classList.add('js');
+// the moving pictures need WebGL 2 and motion; without them the page is a plain, complete document
+// the 3D data is 4 MB: at low priority it stays behind the page's own files
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) { document.documentElement.classList.add('film'); document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="data/core.json" as="fetch" crossorigin fetchpriority="low">'); } } catch (e) {}
+if (!document.documentElement.classList.contains('film')) document.head.insertAdjacentHTML('beforeend', '<link rel="preload" as="image" href="img/how.webp" imagesrcset="img/how-960.webp 960w, img/how.webp 1920w" imagesizes="(max-width:900px) 107vw, 100vw" fetchpriority="high">');
+</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/seo.css">
-<script>
-document.documentElement.classList.add('js');
-// the moving pictures need WebGL 2 and motion; without them the page is a plain, complete document
-try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) document.documentElement.classList.add('film'); } catch (e) {}
-</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<link rel="modulepreload" href="js/page.js">
+<link rel="modulepreload" href="js/menu.js">
+<!-- the menu cannot start before this file is in, so it is asked for ahead of the 3D files -->
+<link rel="preload" as="script" href="lib/lenis.min.js">
+<script>
+if (document.documentElement.classList.contains('film')) for (const m of ['js/world.js','lib/three.module.js','lib/three.core.js','js/ink.js','js/post.js','js/soil.js','js/cloud.js','js/assets.js','js/home.js','js/film.js','js/kit.js','js/build.js','js/shots/hero.js','js/shots/ground.js','js/shots/plan.js','js/shots/sheet.js','js/shots/way.js','js/shots/core.js','js/shots/mind.js','js/shots/board.js','js/shots/pages.js','js/shots/dig.js','js/shots/hats.js','js/shots/office.js','js/shots/kinds.js','js/shots/city.js','js/shots/road.js']) document.head.insertAdjacentHTML('beforeend', `<link rel="modulepreload" href="${m}">`);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -259,7 +268,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
 
 <main id="main">
 <section class="open" data-scene="how">
-  <img class="back" src="img/how.webp" alt="" loading="lazy" width="1920" height="1080">
+  <img class="back" src="img/how.webp" srcset="img/how-960.webp 960w, img/how.webp 1920w" sizes="(max-width:900px) 107vw, 100vw" alt="" loading="lazy" width="1920" height="1080">
   <div class="in">
     <h1 class="d1"><span class="kick">About ConForge AI</span><span class="ln">Construction runs on skill.</span><span class="ln">ConForge AI puts it to work.</span></h1>
     <p class="body">ConForge AI learns how skilled construction people think and how they work, then puts that skill to work in software and in machines. Projects get built faster, safer, and at lower cost, and the people who hold the skill stay in charge.</p>
@@ -379,7 +388,7 @@ try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.cr
   <address>ConForge AI LLC<br>4750 Sherwood Common Blvd<br>Baton Rouge, LA 70816<br><a href="mailto:admin@conforgeai.com">admin@conforgeai.com</a></address>
   <ul><li><a href="how-it-works.html">About us</a></li><li><a href="super-intelligence.html">Super Intelligence</a></li><li><a href="motion-sense-labs.html">Motion Sense Labs</a></li><li><a href="https://www.leveraige.biz" target="_blank" rel="noopener">Leveraige</a></li><li><a href="careers.html">Open roles</a></li></ul>
   <ul><li><a href="https://www.linkedin.com/company/conforge/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.conforgeai.com/privacy.html" target="_blank" rel="noopener">Privacy</a></li><li><a href="https://www.conforgeai.com/terms.html" target="_blank" rel="noopener">Terms</a></li></ul>
-  <img class="mark" src="img/wordmark-large.png" alt="" width="2700" height="330" loading="lazy">
+  <img class="mark" src="img/wordmark-large.webp" alt="" width="2700" height="330" loading="lazy">
   <p class="cap">© 2026 ConForge AI LLC</p>
 </footer>
 <script src="lib/lenis.min.js"></script>

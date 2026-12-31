@@ -338,3 +338,26 @@ html.film header .btn{ background:rgba(4,4,6,.58) }
 
 /* upright screens: the schedule above, the card below. The schedule shows the days, so the card does not say them twice */
 @media(max-aspect-ratio:4/5){ .film .act #draft{ top:auto; bottom:26px; translate:none } .film .beats{ display:grid; margin:12px 0 14px } .film .beats li,.film .beats li.was{ grid-area:1/1; opacity:0; transition:opacity .25s linear } .film .beats li.on{ opacity:1; transition:opacity .4s linear .15s } }
+
+/* Content first: while the 3D data downloads, the opening words are already readable, a thin line shows progress,
+   and the picture fades in behind them when it is ready. */
+html.film #load{ background:none; pointer-events:none }
+html.film #load img{ display:none }
+html.film #load::after{ top:0; left:0; width:100%; height:2px; translate:none }
+html.film #gl{ opacity:0; transition:opacity 1.1s linear }
+html.film.ready #gl{ opacity:1 }
+/* Until the film starts, the opening words hold the screen however far the visitor scrolls into it, so it is never empty.
+   main.js then adds .lit; if the visitor has scrolled on by that time, the opening words fade out, that one time.
+   Sticky keeps them inside the film, so they never cover the sections below it */
+html.film:not(.lit) #top{ visibility:visible }
+html.film:not(.lit) #top,html.film #top:not(.live){ position:sticky }
+html.film:not(.lit) #top::before{ opacity:1 }
+html.film:not(.lit) :is(#top,#road) [data-in]{ opacity:1; transition:none }
+html.film:not(.lit) :is(#top,#road) [data-in] .l{ transform:none; transition:none }
+html.film:not(.lit) #top a{ pointer-events:auto }
+html.film.lit #top{ animation:leave .35s }
+@keyframes leave{ 0%,100%{ visibility:visible } }
+
+/* Reserve the film's scroll height before main.js measures it, so the page below does not jump (layout shift) or load its
+   photos early. The number is main.js's scroll per chapter (SUM) plus one screen; main.js then sets the exact height. */
+html.film #film{ height:4270vh }
