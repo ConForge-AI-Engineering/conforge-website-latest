@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/img/(.*)",
@@ -6,8 +7,10 @@
     }
   ],
   "redirects": [
+    { "source": "/roles(/?)", "destination": "/careers", "permanent": false },
+    { "source": "/(workforge|forge-claw)(/.*)?", "destination": "/", "permanent": false },
     {
-      "source": "/:path*",
+      "source": "/:path((?!api/).*)",
       "has": [{ "type": "host", "value": "(www\\.)?conforgeai\\.com" }],
       "destination": "https://conforge.si/:path*",
       "permanent": false
